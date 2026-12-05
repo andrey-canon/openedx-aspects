@@ -9,9 +9,11 @@ on:
         required: true
         type: string
       branch:
-        required: false
+        required: true
         type: string
-        default: "main"
+    secrets:
+      requirements_bot_github_token:
+        required: false
 
 jobs:
   upgrade_requirements:
@@ -26,13 +28,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.branch }}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - run: make upgrade
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
+          # A PR opened with the default GITHUB_TOKEN does not trigger CI, so the
+          # requirements bot token is used when the repository has it.
+          token: ${{ secrets.requirements_bot_github_token || github.token }}
           branch: upgrade-python-requirements-${{ inputs.package }}
           base: ${{ inputs.branch }}
           add-paths: ${{ inputs.package }}

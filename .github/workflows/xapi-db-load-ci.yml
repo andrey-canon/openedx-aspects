@@ -5,11 +5,11 @@ on:
     branches: [main]
     paths:
       - "xapi-db-load/**"
-      - ".github/workflows/xapi-db-load-*.yml"
+      - ".github/workflows/xapi-db-load-ci.yml"
   pull_request:
     paths:
       - "xapi-db-load/**"
-      - ".github/workflows/xapi-db-load-*.yml"
+      - ".github/workflows/xapi-db-load-ci.yml"
   workflow_call:
 
 jobs:
@@ -48,4 +48,4 @@ jobs:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: unittests
           working-directory: xapi-db-load
-          fail_ci_if_error: true
+          fail_ci_if_error: ${{ secrets.CODECOV_TOKEN != '' }}

@@ -6,7 +6,7 @@ on:
       - "**"
     paths:
       - "platform-plugin-aspects/**"
-      - ".github/workflows/platform-plugin-aspects-*.yml"
+      - ".github/workflows/platform-plugin-aspects-ci.yml"
   workflow_call:
 
 jobs:

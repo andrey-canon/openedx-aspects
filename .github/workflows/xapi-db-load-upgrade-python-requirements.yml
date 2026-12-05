@@ -19,3 +19,5 @@ jobs:
     with:
       package: xapi-db-load
       branch: ${{ github.event.inputs.branch || 'main' }}
+    secrets:
+      requirements_bot_github_token: ${{ secrets.REQUIREMENTS_BOT_GITHUB_TOKEN }}

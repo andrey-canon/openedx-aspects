@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - "aspects-dbt/**"
-      - ".github/workflows/aspects-dbt-*.yml"
+      - ".github/workflows/aspects-dbt-format.yml"
 
 jobs:
   format:

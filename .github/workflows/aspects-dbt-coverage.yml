@@ -9,12 +9,12 @@ on:
     paths:
       - "aspects-dbt/**"
       - "tutor-contrib-aspects/**"
-      - ".github/workflows/aspects-dbt-*.yml"
+      - ".github/workflows/aspects-dbt-coverage.yml"
   pull_request:
     paths:
       - "aspects-dbt/**"
       - "tutor-contrib-aspects/**"
-      - ".github/workflows/aspects-dbt-*.yml"
+      - ".github/workflows/aspects-dbt-coverage.yml"
 
 env:
   DBT_PROFILES_DIR: ./.github/

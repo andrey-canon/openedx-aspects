@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "tutor-contrib-aspects/**"
-      - ".github/workflows/tutor-contrib-aspects-*.yml"
+      - ".github/workflows/tutor-contrib-aspects-test.yml"
   # So the release workflow can run every check before it publishes anything.
   workflow_call:
 
