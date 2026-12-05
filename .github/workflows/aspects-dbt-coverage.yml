@@ -1,12 +1,20 @@
 # Check documentation coverage
 
-name: dbt Tests & Coverage
+name: "aspects-dbt: dbt Tests & Coverage"
 
 on:
   push:
     branches:
       - main
+    paths:
+      - "aspects-dbt/**"
+      - "tutor-contrib-aspects/**"
+      - ".github/workflows/aspects-dbt-*.yml"
   pull_request:
+    paths:
+      - "aspects-dbt/**"
+      - "tutor-contrib-aspects/**"
+      - ".github/workflows/aspects-dbt-*.yml"
 
 env:
   DBT_PROFILES_DIR: ./.github/
@@ -19,6 +27,9 @@ jobs:
   build:
     name: Check coverage & run tests
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: aspects-dbt
     permissions:
       contents: "read"
       id-token: "write"
@@ -31,7 +42,8 @@ jobs:
           python-version: "3.11.x"
       - name: Install dependencies
         run: |
-          pip install tutor-contrib-aspects
+          # tutor-contrib-aspects from its monorepo folder, not from PyPI
+          pip install ../tutor-contrib-aspects
           pip install -r requirements.txt
           dbt deps
       - name: Initialize Open edX

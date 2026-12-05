@@ -1,0 +1,13 @@
+# Run commitlint on the commit messages of pull requests that touch aspects-dbt.
+
+name: "aspects-dbt: Lint Commit Messages"
+
+on:
+  pull_request:
+    paths:
+      - "aspects-dbt/**"
+      - ".github/workflows/aspects-dbt-commitlint.yml"
+
+jobs:
+  commitlint:
+    uses: openedx/.github/.github/workflows/commitlint.yml@master
