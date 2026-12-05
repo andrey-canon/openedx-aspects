@@ -26,8 +26,10 @@ def upgrade():
 def downgrade():
     # ClickHouse refuses to drop a column a materialized view reads, and aspects-dbt's
     # dim_most_recent_taxonomies selects taxonomy_type. Drop its view first, as 0029 does;
-    # set DBT_BRANCH back to an aspects-dbt release before v9.0.0 so the next dbt run
-    # recreates it without taxonomy_type; v9.0.0+ fails against the downgraded table.
+    # point DBT_REPOSITORY/DBT_BRANCH/DBT_SUBDIRECTORY back to an aspects-dbt release
+    # before v9.0.0 (https://github.com/openedx/aspects-dbt at that tag, with an empty
+    # DBT_SUBDIRECTORY) so the next dbt run recreates it without taxonomy_type;
+    # v9.0.0+ fails against the downgraded table.
     op.execute(
         f"""
         DROP VIEW IF EXISTS {{ ASPECTS_EVENT_SINK_DATABASE }}.dim_most_recent_taxonomies_mv

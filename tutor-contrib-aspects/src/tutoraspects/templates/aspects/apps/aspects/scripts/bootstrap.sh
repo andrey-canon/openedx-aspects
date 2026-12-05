@@ -15,31 +15,33 @@ fi
 
 git config --global --add safe.directory '*'
 
-MOUNTED=false
-if [ -d "aspects-dbt/.git" ]; then
-  current_branch=$(git -C aspects-dbt/ branch --show-current)
-  current_repo=$(git -C aspects-dbt/ config --get remote.origin.url)
-  if [ ! -f "aspects-dbt/.git/shallow" ]; then
-    MOUNTED=true
-  fi
+# aspects-dbt lives in /app, wherever the caller runs this from
+cd /app
+
+# A clone made by clone-aspects-dbt (in the image or below) has a source file
+# saying which repository, branch and subdirectory it holds. An aspects-dbt
+# folder without it is mounted by the operator (a git checkout, shallow or
+# not, or a folder of a larger repository) and is never deleted.
+CLONE_SCRIPT="/usr/local/bin/clone-aspects-dbt"
+if [ ! -f "${CLONE_SCRIPT}" ]; then
+  echo "${CLONE_SCRIPT} is missing: rebuild the aspects image (tutor images build aspects)" >&2
+  exit 1
 fi
+SOURCE_FILE="$(bash "${CLONE_SCRIPT}" --source-file)"
+wanted_source="$(bash "${CLONE_SCRIPT}" --source)"
 
-if [ "$MOUNTED" = true ]; then
-  echo "Using mounted repo (branch: ${current_branch})"
-else
-  # Only re-clone if branch/repo differ or directory is missing
-  if [ ! -d "aspects-dbt/.git" ] \
-    || [ "${DBT_BRANCH}" != "${current_branch}" ] \
-    || [ "${DBT_REPOSITORY}" != "${current_repo}" ]; then
-
-    rm -rf aspects-dbt
-
-    echo "Installing aspects-dbt"
-    echo "git clone -b ${DBT_BRANCH} ${DBT_REPOSITORY}"
-    git clone -b "${DBT_BRANCH}" "${DBT_REPOSITORY}" aspects-dbt
-  else
-    echo "Using existing cloned repo (branch: ${current_branch})"
+if [ -d "aspects-dbt" ] && [ ! -f "${SOURCE_FILE}" ]; then
+  if [ ! -f "aspects-dbt/dbt_project.yml" ]; then
+    echo "The mounted aspects-dbt folder has no dbt_project.yml" >&2
+    exit 1
   fi
+  echo "Using mounted aspects-dbt"
+elif [ -f "${SOURCE_FILE}" ] && [ "$(cat "${SOURCE_FILE}")" = "${wanted_source}" ]; then
+  echo "Using existing clone (${wanted_source})"
+else
+  # Missing, or a clone of another repository, branch or subdirectory
+  echo "Installing aspects-dbt"
+  bash "${CLONE_SCRIPT}"
 fi
 
 cd aspects-dbt

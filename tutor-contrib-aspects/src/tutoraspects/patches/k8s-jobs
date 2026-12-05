@@ -40,6 +40,8 @@ spec:
             value: "{{ DBT_BRANCH }}"
           - name: DBT_REPOSITORY
             value: "{{ DBT_REPOSITORY }}"
+          - name: DBT_SUBDIRECTORY
+            value: "{{ DBT_SUBDIRECTORY }}"
           - name: DBT_SSH_KEY
             value: "{{ DBT_SSH_KEY }}"
         image: {{ DOCKER_IMAGE_ASPECTS }}

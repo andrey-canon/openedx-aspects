@@ -7,7 +7,11 @@ ENV PATH="/root/.local/bin/:$PATH"
 COPY ./requirements.txt /app/requirements.txt
 
 RUN uv pip install -r /app/requirements.txt --system
-RUN git clone --depth 1 -b {{ DBT_BRANCH }} {{ DBT_REPOSITORY }} aspects-dbt
+# Also used by bootstrap.sh at runtime, so it lives outside /app, which k8s
+# replaces with an empty volume.
+COPY ./clone-aspects-dbt.sh /usr/local/bin/clone-aspects-dbt
+RUN DBT_REPOSITORY="{{ DBT_REPOSITORY }}" DBT_BRANCH="{{ DBT_BRANCH }}" \
+    DBT_SUBDIRECTORY="{{ DBT_SUBDIRECTORY }}" bash /usr/local/bin/clone-aspects-dbt
 
 WORKDIR /app/aspects-dbt
 RUN uv pip install -r requirements.txt --system
