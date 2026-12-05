@@ -1,0 +1,13 @@
+# Run commitlint on the commit messages of pull requests that touch tutor-contrib-aspects.
+
+name: "tutor-contrib-aspects: Lint Commit Messages"
+
+on:
+  pull_request:
+    paths:
+      - "tutor-contrib-aspects/**"
+      - ".github/workflows/tutor-contrib-aspects-commitlint.yml"
+
+jobs:
+  commitlint:
+    uses: openedx/.github/.github/workflows/commitlint.yml@master
