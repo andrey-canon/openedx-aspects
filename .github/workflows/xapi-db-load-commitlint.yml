@@ -1,0 +1,13 @@
+# Run commitlint on the commit messages of pull requests that touch xapi-db-load.
+
+name: "xapi-db-load: Lint Commit Messages"
+
+on:
+  pull_request:
+    paths:
+      - "xapi-db-load/**"
+      - ".github/workflows/xapi-db-load-commitlint.yml"
+
+jobs:
+  commitlint:
+    uses: openedx/.github/.github/workflows/commitlint.yml@master

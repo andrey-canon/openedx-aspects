@@ -1,15 +1,24 @@
-name: CI
+name: "xapi-db-load: CI"
 
 on:
   push:
     branches: [main]
+    paths:
+      - "xapi-db-load/**"
+      - ".github/workflows/xapi-db-load-*.yml"
   pull_request:
+    paths:
+      - "xapi-db-load/**"
+      - ".github/workflows/xapi-db-load-*.yml"
   workflow_call:
 
 jobs:
   run_tests:
     name: ${{ matrix.toxenv }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: xapi-db-load
     strategy:
       fail-fast: true
       matrix:
@@ -38,4 +47,5 @@ jobs:
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           flags: unittests
+          working-directory: xapi-db-load
           fail_ci_if_error: true
