@@ -1,0 +1,152 @@
+# This default configuration should generally work as long as the logs directory is writable.
+#
+# SECRETS: Do not commit credentials to source control. Sensitive config values can be
+# overridden via environment variables (env vars take precedence over values in this file):
+#   XAPI_DB_LOAD_CLICKHOUSE_PASSWORD  -> db_password
+#   XAPI_DB_LOAD_AWS_SECRET_ACCESS_KEY -> s3_secret
+#   XAPI_DB_LOAD_RALPH_PASSWORD        -> ralph_password
+
+# CSV backend configuration
+# #########################
+backend: csv
+# This can be anything smart_open can handle, a local directory or
+# an S3 bucket, etc., but importing to ClickHouse only supports S3 right now
+# https://pypi.org/project/smart-open/
+csv_output_destination: logs/ # s3://openedx-aspects-loadtest/logs/large_test/
+csv_load_from_s3_after: false
+
+# Run options
+log_dir: logs
+
+# Maximum size of db_load.log before it rotates, in bytes.
+# Set to 0 to disable rotation.
+log_max_bytes: 10485760 # 10 MB
+
+# Number of rotated log backups to retain (e.g. db_load.log.1 ... .5).
+log_backup_count: 5
+
+# Base URL used as the LMS "homePage" / course URL prefix in generated xAPI
+# statements. Override this to match a real environment when you need the
+# emitted events to point at a specific host.
+lms_url: http://localhost:18000
+
+num_xapi_batches: 300
+batch_size: 1000
+
+# This number is used for each QueueBackend that use workers, so the number of threads if
+# multiplicative. Generally this performs best less than 10, as more threads will cost more
+# in context switching than they save.
+num_workers: 4
+
+# Overall start and end date for the entire run
+start_date: 2014-01-01
+end_date: 2023-11-27
+
+# All courses will be this long, and be fit into the start / end dates
+# This must be less than end_date - start_date days.
+course_length_days: 120
+
+# The size of the test
+num_organizations: 3
+num_actors: 10
+
+# Catalog Pathways (event_sink.catalog_pathway), spread across the organizations
+# and the Pathway Categories in constants.py. The table needs the
+# tutor-contrib-aspects migration 0042_event_sink_pathways (released after
+# v6.1.1); set num_catalog_pathways to 0 on older Aspects installs.
+num_catalog_pathways: 6
+first_catalog_pathway_id: 100001
+
+# Learners enrolled in each Catalog Pathway (event_sink.pathway_enrollment, same
+# migration), taken from the pathway org's courses first and capped at num_actors.
+num_enrollments_per_pathway: 5
+first_pathway_enrollment_id: 100001
+
+# Fake organizations are named <org_prefix>0, <org_prefix>1... Letters and
+# digits only. A different prefix keeps a load apart from earlier ones in the
+# org filters.
+org_prefix: Org
+
+# Ids of the fake taxonomies, tags and object tags (positive integers). Raise
+# them above the ids of real rows the LMS dumps into the same event_sink tables,
+# or the two overwrite each other.
+first_taxonomy_id: 1
+first_tag_id: 1
+first_object_tag_id: 1
+
+# Export id written on every fake object tag. No quotes or backslashes.
+taxonomy_export_id: fake export id
+
+# Type written on every fake taxonomy: "tags" or "competency". Every load writes
+# event_sink.taxonomy.taxonomy_type, so every load needs the tutor-contrib-aspects
+# migration 0045_event_sink_taxonomy_type. "competency" also generates learner
+# competency statuses into event_sink.student_competency_status (migration
+# 0043_event_sink_student_competency_status) and
+# event_sink.student_competency_course_status (migration
+# 0044_event_sink_student_competency_course_status). See README.
+taxonomy_type: tags
+
+# First id of a competency load's competency-level statuses
+# (event_sink.student_competency_status).
+first_student_competency_status_id: 100001
+
+# First ids of a competency load's course-level criteria group statuses
+# (event_sink.student_competency_course_status), and of the fake criteria groups
+# they point at.
+first_student_competency_course_status_id: 100001
+first_competency_criteria_group_id: 100001
+
+# This replicates users updating their profiles several times, creating
+# more rows
+num_actor_profile_changes: 5
+
+# How many of each size course to create. The sum of these is the total number
+# of courses created for the test.
+num_course_sizes:
+  small: 1
+  medium: 1
+  large: 1
+  huge: 1
+
+# How many times each course will be "published", this creates a more realistic
+# distribution of course blocks where each course can be published dozens or
+# hundreds of times while it is being developed.
+num_course_publishes: 50
+
+# Course size configurations, how many of each type of object are created for
+# each course of this size. "actors" must be less than or equal to "num_actors".
+# For a course of this size to be created it needs to exist both here and in
+# "num_course_sizes".
+course_size_makeup:
+  small:
+    actors: 5
+    problems: 20
+    videos: 10
+    chapters: 3
+    sequences: 10
+    verticals: 20
+    forum_posts: 20
+  medium:
+    actors: 7
+    problems: 40
+    videos: 20
+    chapters: 4
+    sequences: 20
+    verticals: 30
+    forum_posts: 40
+  large:
+    actors: 10
+    problems: 80
+    videos: 30
+    chapters: 5
+    sequences: 40
+    verticals: 80
+    forum_posts: 200
+  huge:
+    actors: 10
+    problems: 160
+    videos: 40
+    chapters: 10
+    sequences: 50
+    verticals: 100
+    forum_posts: 1000

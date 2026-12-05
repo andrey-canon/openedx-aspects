@@ -1,0 +1,1106 @@
+_file_name: Individual_Learner.yaml
+_roles:
+- '{{ SUPERSET_ROLES_MAPPING.instructor }}'
+certification_details: ''
+certified_by: ''
+css: ''
+dashboard_title: Individual Learner
+description: null
+metadata:
+  chart_configuration:
+    '109':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 109
+    '115':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 115
+    '121':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 121
+    '143':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 145
+        - 149
+        scope: global
+      id: 143
+    '145':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 149
+        scope: global
+      id: 145
+    '149':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        scope: global
+      id: 149
+    '25':
+      crossFilters:
+        chartsInScope:
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 25
+    '43':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 43
+    '45':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 45
+    '47':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 55
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 47
+    '55':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 57
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 55
+    '57':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 59
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 57
+    '59':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 75
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 59
+    '75':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 97
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 75
+    '97':
+      crossFilters:
+        chartsInScope:
+        - 25
+        - 43
+        - 45
+        - 47
+        - 55
+        - 57
+        - 59
+        - 75
+        - 109
+        - 115
+        - 121
+        - 143
+        - 145
+        - 149
+        scope: global
+      id: 97
+  color_scheme: aspects_default
+  color_scheme_domain:
+  - '#29A399'
+  - '#7B144D'
+  - '#F4661F'
+  - '#3B3B3B'
+  - '#9F81CF'
+  - '#11406A'
+  cross_filters_enabled: true
+  expanded_slices:
+    '45': true
+    '55': true
+    '57': true
+  global_chart_configuration:
+    chartsInScope:
+    - 25
+    - 43
+    - 45
+    - 47
+    - 55
+    - 57
+    - 59
+    - 75
+    - 97
+    - 109
+    - 115
+    - 121
+    - 143
+    - 145
+    - 149
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+  label_colors: {}
+  map_label_colors:
+    all_pages_viewed: '#7B144D'
+    at_leat_one_page_viewed: '#29A399'
+  native_filter_configuration:
+  - cascadeParentIds:
+    - NATIVE_FILTER-Yi2j6NjTP
+    chartsInScope:
+    - 81
+    - 146
+    - 157
+    - 193
+    - 217
+    - 256
+    - 388
+    - 451
+    - 606
+    - 799
+    - 1039
+    - 1132
+    - 1166
+    - 1483
+    - 1530
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-MzsGTTmWI
+    name: Organization
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: org
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-MzsGTTmWI
+    chartsInScope:
+    - 7
+    - 22
+    - 59
+    - 92
+    - 100
+    - 104
+    - 136
+    - 143
+    - 164
+    - 169
+    - 180
+    - 182
+    - 187
+    - 192
+    controlValues:
+      defaultToFirstItem: true
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-Yi2j6NjTP
+    name: Course Name
+    requiredFirst: true
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: course_name
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-MzsGTTmWI
+    - NATIVE_FILTER-Yi2j6NjTP
+    chartsInScope:
+    - 7
+    - 22
+    - 59
+    - 92
+    - 100
+    - 104
+    - 136
+    - 143
+    - 164
+    - 169
+    - 180
+    - 182
+    - 187
+    - 192
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-7d8oQvnW_
+    name: Course Run
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: course_run
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-MzsGTTmWI
+    - NATIVE_FILTER-Yi2j6NjTP
+    - NATIVE_FILTER-7d8oQvnW_
+    chartsInScope:
+    - 7
+    - 22
+    - 59
+    - 92
+    - 100
+    - 104
+    - 136
+    - 143
+    - 164
+    - 169
+    - 180
+    - 182
+    - 187
+    - 192
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-FDZVMcK41
+    name: Username
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: username
+      datasetUuid: 64427d2b-790e-450f-84f4-5f00ca9bdc6c
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-MzsGTTmWI
+    - NATIVE_FILTER-Yi2j6NjTP
+    - NATIVE_FILTER-7d8oQvnW_
+    chartsInScope:
+    - 7
+    - 22
+    - 59
+    - 92
+    - 100
+    - 104
+    - 136
+    - 143
+    - 164
+    - 169
+    - 180
+    - 182
+    - 187
+    - 192
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER--paj-jENo
+    name: Name
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: name
+      datasetUuid: 64427d2b-790e-450f-84f4-5f00ca9bdc6c
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-MzsGTTmWI
+    - NATIVE_FILTER-Yi2j6NjTP
+    - NATIVE_FILTER-7d8oQvnW_
+    chartsInScope:
+    - 7
+    - 22
+    - 59
+    - 92
+    - 100
+    - 104
+    - 136
+    - 143
+    - 164
+    - 169
+    - 180
+    - 182
+    - 187
+    - 192
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: true
+      searchAllOptions: true
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-J3AnrJVxn
+    name: Email
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-60D1MfEOi
+    - TAB-Fq7aRqpYF
+    - TAB-LMmJ7FePiY
+    targets:
+    - column:
+        name: email
+      datasetUuid: 64427d2b-790e-450f-84f4-5f00ca9bdc6c
+    type: NATIVE_FILTER
+  refresh_frequency: 0
+  shared_label_colors: []
+  timed_refresh_immune_slices: []
+position:
+  CHART-3L0xSxskX4:
+    children: []
+    id: CHART-3L0xSxskX4
+    meta:
+      chartId: 97
+      height: 56
+      sliceName: Problem Engagement per Section/Subsection
+      uuid: 8cdcd4aa-1fa2-41dc-b38d-f1112134592e
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    - ROW-xE_A6-vwtl
+    type: CHART
+  CHART-4zWYZE6VQm:
+    children: []
+    id: CHART-4zWYZE6VQm
+    meta:
+      chartId: 145
+      height: 50
+      sliceName: Page Engagement per Section/Subsection
+      uuid: bf2d6219-d633-48c1-a9b5-742eac6a4c0a
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-LMmJ7FePiY
+    - ROW-MQHlnu6cfD
+    type: CHART
+  CHART-BmEG_m0R8l:
+    children: []
+    id: CHART-BmEG_m0R8l
+    meta:
+      chartId: 57
+      height: 50
+      sliceName: Watched Video Segments
+      uuid: 2985a9db-c338-4008-af52-2930b81ee2e5
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-KtlMMWSC_
+    type: CHART
+  CHART-OJrXW113HX:
+    children: []
+    id: CHART-OJrXW113HX
+    meta:
+      chartId: 45
+      height: 50
+      sliceName: Problem Attempts
+      uuid: 6df96404-8c09-4a52-96c8-9a60a92cec29
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    - ROW-4SRphw6cO_
+    type: CHART
+  CHART-explore-191-1:
+    children: []
+    id: CHART-explore-191-1
+    meta:
+      chartId: 121
+      height: 50
+      sliceName: Page Engagement per Subsection
+      uuid: 18f85781-d604-4edf-a3e6-429e16c3040a
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-LMmJ7FePiY
+    - ROW-_lnlkQEqi
+    type: CHART
+  CHART-explore-192-1:
+    children: []
+    id: CHART-explore-192-1
+    meta:
+      chartId: 25
+      height: 50
+      sliceName: Page Engagement per Section
+      uuid: 834ec7c4-ead8-4dea-b227-1c8be5fbb1d3
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-LMmJ7FePiY
+    - ROW-_lnlkQEqi
+    type: CHART
+  CHART-explore-194-1:
+    children: []
+    id: CHART-explore-194-1
+    meta:
+      chartId: 115
+      height: 50
+      sliceName: Problem Engagement per Section
+      uuid: 1d00bbc3-f0d5-4c17-b9f3-8cc4d5516950
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    - ROW-puj-bYhiT
+    type: CHART
+  CHART-explore-195-1:
+    children: []
+    id: CHART-explore-195-1
+    meta:
+      chartId: 47
+      height: 50
+      sliceName: Problem Engagement per Subsection
+      uuid: b3516698-35fe-4934-862a-7f5fb869d322
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    - ROW-puj-bYhiT
+    type: CHART
+  CHART-explore-196-1:
+    children: []
+    id: CHART-explore-196-1
+    meta:
+      chartId: 59
+      height: 50
+      sliceName: Video Engagement per Section
+      uuid: 0744f1bf-1636-4735-861b-18a6f1e825a2
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-M3d-eg-14
+    type: CHART
+  CHART-explore-197-1:
+    children: []
+    id: CHART-explore-197-1
+    meta:
+      chartId: 75
+      height: 50
+      sliceName: Video Engagement per Subsection
+      uuid: cf5b6eb7-d22c-4dda-bd4e-ee2401f337cc
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-M3d-eg-14
+    type: CHART
+  CHART-explore-198-1:
+    children: []
+    id: CHART-explore-198-1
+    meta:
+      chartId: 109
+      height: 50
+      sliceName: Partial and Full Video Views
+      uuid: 54a1551c-7eb3-43fb-abd1-005816da0769
+      width: 4
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-GHcajTlc0_
+    type: CHART
+  CHART-explore-64-1:
+    children: []
+    id: CHART-explore-64-1
+    meta:
+      chartId: 55
+      height: 50
+      sliceName: Problem Results
+      uuid: 3b70aeac-54d3-4aad-86ff-296d2947a7bd
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    - ROW-r_eBkjfvr
+    type: CHART
+  CHART-hZ8cIzkMoC:
+    children: []
+    id: CHART-hZ8cIzkMoC
+    meta:
+      chartId: 43
+      height: 50
+      sliceName: Partial and Full Video Views
+      uuid: bfffb9fe-07bd-4b2f-b437-522d45f6cd2c
+      width: 8
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-GHcajTlc0_
+    type: CHART
+  CHART-nw620qu42a:
+    children: []
+    id: CHART-nw620qu42a
+    meta:
+      chartId: 149
+      height: 50
+      sliceName: Learner Summary
+      uuid: 6da50964-000e-4342-a931-3881feb02c13
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - ROW-sVF0AhzNN
+    type: CHART
+  CHART-ykpHXAV6JN:
+    children: []
+    id: CHART-ykpHXAV6JN
+    meta:
+      chartId: 143
+      height: 50
+      sliceName: Video Engagement per Section/Subsection
+      uuid: c1f77432-e55f-4473-b7d0-7a1c3976e6a8
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    - ROW-x1abcgAxvv
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - ROW-sVF0AhzNN
+    - TABS-z_NjtdPFvn
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: Individual Learner
+    type: HEADER
+  MARKDOWN-zgTUWRP3xS:
+    children: []
+    id: MARKDOWN-zgTUWRP3xS
+    meta:
+      code: '{{ASPECTS_INDIVIDUAL_LEARNER_HELP_MARKDOWN}}'
+      height: 50
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-WiII4IsHA
+    - ROW-jz0gQn3GbN
+    type: MARKDOWN
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-4SRphw6cO_:
+    children:
+    - CHART-OJrXW113HX
+    id: ROW-4SRphw6cO_
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    type: ROW
+  ROW-GHcajTlc0_:
+    children:
+    - CHART-explore-198-1
+    - CHART-hZ8cIzkMoC
+    id: ROW-GHcajTlc0_
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    type: ROW
+  ROW-KtlMMWSC_:
+    children:
+    - CHART-BmEG_m0R8l
+    id: ROW-KtlMMWSC_
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    type: ROW
+  ROW-M3d-eg-14:
+    children:
+    - CHART-explore-196-1
+    - CHART-explore-197-1
+    id: ROW-M3d-eg-14
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    type: ROW
+  ROW-MQHlnu6cfD:
+    children:
+    - CHART-4zWYZE6VQm
+    id: ROW-MQHlnu6cfD
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-LMmJ7FePiY
+    type: ROW
+  ROW-_lnlkQEqi:
+    children:
+    - CHART-explore-192-1
+    - CHART-explore-191-1
+    id: ROW-_lnlkQEqi
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-LMmJ7FePiY
+    type: ROW
+  ROW-jz0gQn3GbN:
+    children:
+    - MARKDOWN-zgTUWRP3xS
+    id: ROW-jz0gQn3GbN
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-WiII4IsHA
+    type: ROW
+  ROW-puj-bYhiT:
+    children:
+    - CHART-explore-194-1
+    - CHART-explore-195-1
+    id: ROW-puj-bYhiT
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    type: ROW
+  ROW-r_eBkjfvr:
+    children:
+    - CHART-explore-64-1
+    id: ROW-r_eBkjfvr
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    type: ROW
+  ROW-sVF0AhzNN:
+    children:
+    - CHART-nw620qu42a
+    id: ROW-sVF0AhzNN
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: ROW
+  ROW-x1abcgAxvv:
+    children:
+    - CHART-ykpHXAV6JN
+    id: ROW-x1abcgAxvv
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-60D1MfEOi
+    type: ROW
+  ROW-xE_A6-vwtl:
+    children:
+    - CHART-3L0xSxskX4
+    id: ROW-xE_A6-vwtl
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    - TAB-Fq7aRqpYF
+    type: ROW
+  TAB-60D1MfEOi:
+    children:
+    - ROW-x1abcgAxvv
+    - ROW-M3d-eg-14
+    - ROW-GHcajTlc0_
+    - ROW-KtlMMWSC_
+    id: TAB-60D1MfEOi
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Videos
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    type: TAB
+  TAB-Fq7aRqpYF:
+    children:
+    - ROW-xE_A6-vwtl
+    - ROW-puj-bYhiT
+    - ROW-4SRphw6cO_
+    - ROW-r_eBkjfvr
+    id: TAB-Fq7aRqpYF
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Problems
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    type: TAB
+  TAB-LMmJ7FePiY:
+    children:
+    - ROW-MQHlnu6cfD
+    - ROW-_lnlkQEqi
+    id: TAB-LMmJ7FePiY
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Pages
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    type: TAB
+  TAB-WiII4IsHA:
+    children:
+    - ROW-jz0gQn3GbN
+    id: TAB-WiII4IsHA
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Help
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-z_NjtdPFvn
+    type: TAB
+  TABS-z_NjtdPFvn:
+    children:
+    - TAB-LMmJ7FePiY
+    - TAB-Fq7aRqpYF
+    - TAB-60D1MfEOi
+    - TAB-WiII4IsHA
+    id: TABS-z_NjtdPFvn
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: TABS
+published: true
+slug: individual-learner
+tags:
+- original
+theme_uuid: null
+uuid: abae8a25-1ba4-4653-81bd-d3937a162a11
+version: 1.0.0

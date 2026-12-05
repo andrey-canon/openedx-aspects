@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: navigation_events
+    docs:
+        node_color: '{{ var("color_xapi") }}'
+    description: "A materialized view for xAPI events related to course navigation"
+    columns:
+      - name: event_id
+        data_type: UUID
+        description: '{{ doc("event_id") }}'
+      - name: emission_time
+        data_type: DateTime
+        description: '{{ doc("emission_time") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: block_id
+        data_type: String
+        description: '{{ doc("block_id") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: verb_id
+        data_type: String
+        description: '{{ doc("verb_id") }}'
+      - name: object_type
+        data_type: String
+        description: "The type of object that the learner interacted with"
+      - name: starting_position
+        data_type: Int64
+        description: "The tab in the unit navigation bar that the learner was viewing before clicking a link"
+      - name: ending_point
+        data_type: String
+        description: "The tab in the unit navigation bar that the learner selected to navigate to"
+
+  - name: fact_navigation_completion
+    description: "A view for analyzing how many pages a learner has visited in a section or subsection"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: course_order
+        data_type: Int32
+        description: '{{ doc("course_order") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: page_count
+        data_type: Int
+        description: 'Count of pages in subsection'
+      - name: block_id
+        data_type: String
+        description: '{{ doc("block_id") }}'
+      - name: section_with_name
+        data_type: String
+        description: '{{ doc("section_with_name") }}'
+      - name: subsection_with_name
+        data_type: String
+        description: '{{ doc("subsection_with_name") }}'
+      - name: visited_on
+        data_type: Date
+        description: '{{ doc("emission_time") }}'
+      - name: subsection_block_id
+        data_type: String
+        description: '{{ doc("subsection_block_id") }}'
+      - name: section_block_id
+        data_type: String
+        description: '{{ doc("section_block_id") }}'
+
+  - name: fact_pageview_engagement
+    description: "A view for analyzing the number of page views per learner per section and subsection"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: section_subsection_name
+        data_type: String
+        description: "The name of the section or subsection"
+      - name: content_level
+        data_type: String
+        description: "The level at which page views are counted"
+        data_tests:
+          - accepted_values:
+              values: ["section", "subsection"]
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: section_subsection_page_engagement
+        data_type: UInt64
+        description: "The total number of times a learner viewed pages in this section or subsection" 
+      - name: section_with_name
+        data_type: String
+        description: '{{ doc("section_with_name") }}'
+      - name: course_order
+        data_type: Int32
+        description: '{{ doc("course_order") }}'
+      - name: username
+        data_type: String
+        description: '{{ doc("username") }}'
+      - name: name
+        data_type: String
+        description: '{{ doc("learner_name") }}'
+      - name: email
+        data_type: String
+        description: '{{ doc("email") }}'
+
+  - name: dim_learner_last_course_visit
+    description: "A materialized view that stores a learners last navigation event timestamp for a course"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: emission_time
+        data_type: DateTime
+        description: '{{ doc("emission_time") }}'
+
+  - name: fact_learner_page_visits
+    description: "One row per learner and unit they navigated away from, with the time of the latest visit"
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: block_id
+        data_type: String
+        description: '{{ doc("block_id") }}'
+      - name: emission_time
+        data_type: DateTime
+        description: "When the learner last did this"

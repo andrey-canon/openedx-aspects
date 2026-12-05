@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: fact_enrollments
+    description: "A record for each enrollment event"
+    columns:
+      - name: emission_time
+        data_type: DateTime
+        description: '{{ doc("emission_time") }}'
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: course_name
+        data_type: String
+        description: '{{ doc("course_name") }}'
+      - name: course_run
+        data_type: String
+        description: '{{ doc("course_run") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: enrollment_mode
+        data_type: LowCardinality(String)
+        description: '{{ doc("enrollment_mode") }}'
+      - name: enrollment_status
+        description: '{{ doc("enrollment_status") }}'
+        data_tests:
+          - accepted_values:
+              values: ["registered", "unregistered"]
+        data_type: String
+      - name: username
+        data_type: String
+        description: '{{ doc("username") }}'
+      - name: name
+        data_type: String
+        description: '{{ doc("learner_name") }}'
+      - name: email
+        data_type: String
+        description: '{{ doc("email") }}'
+
+  - name: enrollment_events
+    docs:
+        node_color: '{{ var("color_xapi") }}'
+    description: "A materialized view for xAPI events related to course enrollment"
+    columns:
+      - name: event_id
+        data_type: UUID
+        description: '{{ doc("event_id") }}'
+      - name: emission_time
+        data_type: DateTime
+        description: '{{ doc("emission_time") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: object_id
+        data_type: String
+        description: '{{ doc("object_id") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: verb_id
+        data_type: String
+        description: '{{ doc("verb_id") }}'
+      - name: enrollment_mode
+        data_type: String
+        description: '{{ doc("enrollment_mode") }}'
+      - name: enrollment_status
+        description: "Whether a learner is actively enrolled in a course"
+        data_tests:
+          - accepted_values:
+              values: ["registered", "unregistered"]
+
+  - name: dim_most_recent_enrollment
+    description: One record per learner per course for the most recent enrollment status
+    columns:
+      - name: org
+        data_type: String
+        description: '{{ doc("org") }}'
+      - name: course_key
+        data_type: String
+        description: '{{ doc("course_key") }}'
+      - name: actor_id
+        data_type: String
+        description: '{{ doc("actor_id") }}'
+      - name: enrollment_status
+        data_type: String
+        description: '{{ doc("enrollment_status") }}'
+        data_tests:
+          - accepted_values:
+              values: ["registered", "unregistered"]
+      - name: enrollment_mode
+        data_type: String
+        description: '{{ doc("enrollment_mode") }}'
+      - name: emission_time
+        data_type: DateTime
+        description: '{{ doc("emission_time") }}'
