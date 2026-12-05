@@ -1,6 +1,8 @@
-name: Build CI cache
+name: "tutor-contrib-aspects: Build CI cache"
 
-# Warm the two caches that integration-test.yml relies on, from main:
+# Warm the two caches that tutor-contrib-aspects-integration-test.yml relies
+# on, from main, with the package folders installed as the integration test
+# installs them:
 #
 # 1. The BuildKit layer cache for the openedx, openedx-dev, aspects and
 #    aspects-superset images, pushed to this repository's GitHub Container
@@ -48,6 +50,9 @@ env:
 jobs:
   images:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     timeout-minutes: 120
     steps:
       - name: Checkout
@@ -61,8 +66,11 @@ jobs:
       - name: Point Tutor at the ghcr.io image cache
         run: .ci/tutor-ci-images.sh "ghcr.io/${{ github.repository }}"
       - name: Tutor config save
+        run: uv run tutor config save
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
+      - name: List the images
         run: |
-          uv run tutor config save
           echo "Images to build and cache:"
           for key in DOCKER_IMAGE_OPENEDX DOCKER_IMAGE_OPENEDX_DEV DOCKER_IMAGE_ASPECTS DOCKER_IMAGE_SUPERSET; do
             echo "  $key=$(uv run tutor config printvalue "$key")"
@@ -99,6 +107,9 @@ jobs:
   mysql:
     needs: images
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     timeout-minutes: 90
     strategy:
       fail-fast: false
@@ -117,6 +128,8 @@ jobs:
         run: .ci/tutor-ci-images.sh "ghcr.io/${{ github.repository }}"
       - name: Tutor config save
         run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=${{ matrix.xapi_source }}
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Free Disk Space (Ubuntu)
