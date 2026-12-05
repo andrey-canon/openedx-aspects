@@ -9,11 +9,13 @@ on:
     paths:
       - "aspects-dbt/**"
       - "tutor-contrib-aspects/**"
+      - "xapi-db-load/**"
       - ".github/workflows/aspects-dbt-coverage.yml"
   pull_request:
     paths:
       - "aspects-dbt/**"
       - "tutor-contrib-aspects/**"
+      - "xapi-db-load/**"
       - ".github/workflows/aspects-dbt-coverage.yml"
 
 env:
@@ -48,9 +50,22 @@ jobs:
           dbt deps
       - name: Initialize Open edX
         continue-on-error: false
+        env:
+          REPOSITORY_URL: ${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}', github.repository) }}
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          # The PR head, not the merge commit GITHUB_SHA names on pull_request.
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           tutor plugins enable aspects
-          tutor config save
+          # aspects-dbt and xapi-db-load from this repository and branch, and an
+          # aspects image built from this tutor-contrib-aspects, which has the
+          # clone-aspects-dbt script that bootstrap.sh needs.
+          tutor config save \
+            --set DBT_REPOSITORY="$REPOSITORY_URL" \
+            --set DBT_BRANCH="$BRANCH" \
+            --set DBT_SUBDIRECTORY=aspects-dbt \
+            --set ASPECTS_XAPI_DB_LOAD_REQUIREMENT="git+$REPOSITORY_URL@$COMMIT#subdirectory=xapi-db-load"
+          tutor images build aspects
           tutor local do init-clickhouse
           tutor local do alembic -c "upgrade head"
           tutor local do dbt

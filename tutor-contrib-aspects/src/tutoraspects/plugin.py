@@ -443,11 +443,11 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # DBT_PROFILE_* settings get passed into the dbt_profile.yml file.
         # For now we are pulling this from github, which should allow maximum
         # flexibility for forking, running branches, specific versions, etc.
-        # The default is the aspects-dbt folder of the openedx-aspects monorepo.
-        # For this POC it is the fork and branch the monorepo lives in; it
-        # should be openedx/openedx-aspects at the aspects-dbt release tag
-        # once per-package tags exist, which this POC doesn't implement.
+        # The default is the aspects-dbt folder of the openedx-aspects monorepo,
+        # with the same POC note as ASPECTS_XAPI_DB_LOAD_REQUIREMENT.
         ("DBT_REPOSITORY", "https://github.com/andrey-canon/openedx-aspects"),
+        # A branch or a tag: it is passed to "git clone -b", which doesn't take
+        # a commit hash.
         ("DBT_BRANCH", "and/monorepo-ci-per-folder"),
         # Path of the dbt project inside DBT_REPOSITORY. Empty means the
         # repository root, e.g. for an operator's own dbt repository.

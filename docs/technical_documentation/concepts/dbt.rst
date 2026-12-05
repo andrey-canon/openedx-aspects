@@ -30,7 +30,7 @@ References
 * `aspects-dbt`_: Aspects dbt transforms
 * `tutor-contrib-aspects`_: Aspects Tutor plugin
 
-.. _aspects-dbt: https://github.com/openedx/aspects-dbt/#aspects-dbt
+.. _aspects-dbt: https://github.com/openedx/openedx-aspects/tree/main/aspects-dbt#aspects-dbt
 .. _dbtlabs: https://docs.getdbt.com/
 .. _dbt-core: https://github.com/dbt-labs/dbt-core
 .. _dbt commands: https://docs.getdbt.com/reference/dbt-commands

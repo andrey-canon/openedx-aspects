@@ -20,7 +20,7 @@ The easiest way to install dbt is to use pip in a python3 virtual environment.
   source venv/bin/activate
   pip install --upgrade pip
 
-Check the `aspects-dbt requirements.txt <https://github.com/openedx/aspects-dbt/blob/main/requirements.txt>`_ for the specific package versions used by Aspects. Both dbt-core and dbt-clickhouse are required.
+Check the `aspects-dbt requirements.txt <https://github.com/openedx/openedx-aspects/blob/main/aspects-dbt/requirements.txt>`_ for the specific package versions used by Aspects. Both dbt-core and dbt-clickhouse are required.
 
 .. code-block:: bash
 
@@ -62,7 +62,7 @@ Step 2. Set up new dbt package
         # This setting configures which "profile" dbt uses for this project.
         profile: "aspects"
 
-#. In ``dbt_project.yml``, set the location for compiled SQL to match the `aspects target path <https://github.com/openedx/aspects-dbt/blob/main/dbt_project.yml>`_:
+#. In ``dbt_project.yml``, set the location for compiled SQL to match the `aspects target path <https://github.com/openedx/openedx-aspects/blob/main/aspects-dbt/dbt_project.yml>`_:
 
    .. code-block:: yaml
 
@@ -83,18 +83,20 @@ Step 2. Set up new dbt package
 Step 3. Link to aspects-dbt
 ===========================
 
-Aspects charts depend on the transforms in `aspects-dbt`_, so it's important that your dbt package also installs the same version of aspects-dbt as your version of the Aspects Tutor plugin.
+Aspects charts depend on the transforms in `aspects-dbt <https://github.com/openedx/openedx-aspects/tree/main/aspects-dbt>`_, so it's important that your dbt package also installs the same version of aspects-dbt as your version of the Aspects Tutor plugin.
 
 To do this, add a `packages.yml <https://github.com/openedx/sample-aspects-dbt/blob/main/packages.yml>`_ file to your dbt package at the top level where:
 
-* ``git`` url matches the default value of ``DBT_REPOSITORY`` in `tutor-contrib-aspects plugin.py <https://github.com/openedx/tutor-contrib-aspects/blob/main/tutoraspects/plugin.py>`_
-* ``revision`` matches the default value of ``DBT_BRANCH`` in `tutor-contrib-aspects plugin.py <https://github.com/openedx/tutor-contrib-aspects/blob/main/tutoraspects/plugin.py>`_
+* ``git`` url matches the default value of ``DBT_REPOSITORY`` in `tutor-contrib-aspects plugin.py <https://github.com/openedx/openedx-aspects/blob/main/tutor-contrib-aspects/src/tutoraspects/plugin.py>`_
+* ``revision`` matches the default value of ``DBT_BRANCH`` in the same file
+* ``subdirectory`` matches the default value of ``DBT_SUBDIRECTORY`` in the same file, since aspects-dbt lives in a folder of the openedx-aspects repository
 
 .. code-block:: yaml
 
   packages:
-    - git: "https://github.com/openedx/aspects-dbt.git"
-      revision: vX.X.X
+    - git: "https://github.com/openedx/openedx-aspects.git"
+      revision: <aspects-dbt release tag>
+      subdirectory: aspects-dbt
 
 
 Step 4. Test dbt connection
@@ -181,11 +183,15 @@ Use ``tutor config save`` to update the following Tutor variables to use your cu
 
 * ``DBT_REPOSITORY``: The git repository URL of your custom dbt package.
 
-  (Default: ``https://github.com/openedx/aspects-dbt``)
+  (Default: ``https://github.com/openedx/openedx-aspects``)
 
-* ``DBT_BRANCH``: The hash/branch/tag of your custom dbt package that you wish to use.
+* ``DBT_BRANCH``: The branch or tag of your custom dbt package that you wish to use.
 
-  (Default: the latest tagged version of aspects-dbt)
+  (Default: the aspects-dbt release tag of your version of the Aspects Tutor plugin)
+
+* ``DBT_SUBDIRECTORY``: The folder of the repository that holds your dbt project. Set it to an empty value (``tutor config save --set DBT_SUBDIRECTORY=""``) when your dbt project is at the repository root.
+
+  (Default: ``aspects-dbt``)
 
 Optional
   * ``EXTRA_DBT_PACKAGES``: Add any python packages that your dbt project requires here.
@@ -228,7 +234,7 @@ With your custom dbt package, you can create new charts and dashboards in Supers
 References
 ==========
 
-* `aspects-dbt <https://github.com/openedx/aspects-dbt>`_: Aspects' dbt package
+* `aspects-dbt <https://github.com/openedx/openedx-aspects/tree/main/aspects-dbt>`_: Aspects' dbt package
 * `sample-aspects-dbt <https://github.com/openedx/sample-aspects-dbt>`_: the demo custom dbt package used in this tutorial
 * `Building dbt packages <https://docs.getdbt.com/guides/building-packages>`_: dbt's guide to building packages
 * `Best practice guides <https://docs.getdbt.com/best-practices>`_: dbt's guidelines on project structure, style, and setup

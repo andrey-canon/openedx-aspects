@@ -15,34 +15,33 @@ fi
 
 git config --global --add safe.directory '*'
 
-# A clone made by the image or by this script has a source file saying which
-# repository, branch and subdirectory it holds. An aspects-dbt folder without it
-# is mounted by the operator: a full git checkout, or a folder of a larger
-# repository with no .git of its own. A mounted folder is never deleted.
-SOURCE_FILE="aspects-dbt/.aspects-dbt-source"
-wanted_source="${DBT_REPOSITORY} ${DBT_BRANCH} ${DBT_SUBDIRECTORY}"
+# aspects-dbt lives in /app, wherever the caller runs this from
+cd /app
 
-MOUNTED=false
-if [ -d "aspects-dbt" ] && [ ! -f "${SOURCE_FILE}" ]; then
-  if [ ! -d "aspects-dbt/.git" ] || [ ! -f "aspects-dbt/.git/shallow" ]; then
-    MOUNTED=true
-  fi
+# A clone made by clone-aspects-dbt (in the image or below) has a source file
+# saying which repository, branch and subdirectory it holds. An aspects-dbt
+# folder without it is mounted by the operator (a git checkout, shallow or
+# not, or a folder of a larger repository) and is never deleted.
+CLONE_SCRIPT="/usr/local/bin/clone-aspects-dbt"
+if [ ! -f "${CLONE_SCRIPT}" ]; then
+  echo "${CLONE_SCRIPT} is missing: rebuild the aspects image (tutor images build aspects)" >&2
+  exit 1
 fi
+SOURCE_FILE="$(bash "${CLONE_SCRIPT}" --source-file)"
+wanted_source="$(bash "${CLONE_SCRIPT}" --source)"
 
-if [ "$MOUNTED" = true ]; then
+if [ -d "aspects-dbt" ] && [ ! -f "${SOURCE_FILE}" ]; then
+  if [ ! -f "aspects-dbt/dbt_project.yml" ]; then
+    echo "The mounted aspects-dbt folder has no dbt_project.yml" >&2
+    exit 1
+  fi
   echo "Using mounted aspects-dbt"
 elif [ -f "${SOURCE_FILE}" ] && [ "$(cat "${SOURCE_FILE}")" = "${wanted_source}" ]; then
   echo "Using existing clone (${wanted_source})"
 else
   # Missing, or a clone of another repository, branch or subdirectory
-  rm -rf aspects-dbt /tmp/dbt-repository
-
   echo "Installing aspects-dbt"
-  echo "git clone -b ${DBT_BRANCH} ${DBT_REPOSITORY} (subdirectory: '${DBT_SUBDIRECTORY}')"
-  git clone -b "${DBT_BRANCH}" "${DBT_REPOSITORY}" /tmp/dbt-repository
-  mv "/tmp/dbt-repository/${DBT_SUBDIRECTORY}" aspects-dbt
-  rm -rf /tmp/dbt-repository
-  echo "${wanted_source}" > "${SOURCE_FILE}"
+  bash "${CLONE_SCRIPT}"
 fi
 
 cd aspects-dbt
