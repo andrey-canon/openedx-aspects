@@ -15,31 +15,34 @@ fi
 
 git config --global --add safe.directory '*'
 
+# A clone made by the image or by this script has a source file saying which
+# repository, branch and subdirectory it holds. An aspects-dbt folder without it
+# is mounted by the operator: a full git checkout, or a folder of a larger
+# repository with no .git of its own. A mounted folder is never deleted.
+SOURCE_FILE="aspects-dbt/.aspects-dbt-source"
+wanted_source="${DBT_REPOSITORY} ${DBT_BRANCH} ${DBT_SUBDIRECTORY}"
+
 MOUNTED=false
-if [ -d "aspects-dbt/.git" ]; then
-  current_branch=$(git -C aspects-dbt/ branch --show-current)
-  current_repo=$(git -C aspects-dbt/ config --get remote.origin.url)
-  if [ ! -f "aspects-dbt/.git/shallow" ]; then
+if [ -d "aspects-dbt" ] && [ ! -f "${SOURCE_FILE}" ]; then
+  if [ ! -d "aspects-dbt/.git" ] || [ ! -f "aspects-dbt/.git/shallow" ]; then
     MOUNTED=true
   fi
 fi
 
 if [ "$MOUNTED" = true ]; then
-  echo "Using mounted repo (branch: ${current_branch})"
+  echo "Using mounted aspects-dbt"
+elif [ -f "${SOURCE_FILE}" ] && [ "$(cat "${SOURCE_FILE}")" = "${wanted_source}" ]; then
+  echo "Using existing clone (${wanted_source})"
 else
-  # Only re-clone if branch/repo differ or directory is missing
-  if [ ! -d "aspects-dbt/.git" ] \
-    || [ "${DBT_BRANCH}" != "${current_branch}" ] \
-    || [ "${DBT_REPOSITORY}" != "${current_repo}" ]; then
+  # Missing, or a clone of another repository, branch or subdirectory
+  rm -rf aspects-dbt /tmp/dbt-repository
 
-    rm -rf aspects-dbt
-
-    echo "Installing aspects-dbt"
-    echo "git clone -b ${DBT_BRANCH} ${DBT_REPOSITORY}"
-    git clone -b "${DBT_BRANCH}" "${DBT_REPOSITORY}" aspects-dbt
-  else
-    echo "Using existing cloned repo (branch: ${current_branch})"
-  fi
+  echo "Installing aspects-dbt"
+  echo "git clone -b ${DBT_BRANCH} ${DBT_REPOSITORY} (subdirectory: '${DBT_SUBDIRECTORY}')"
+  git clone -b "${DBT_BRANCH}" "${DBT_REPOSITORY}" /tmp/dbt-repository
+  mv "/tmp/dbt-repository/${DBT_SUBDIRECTORY}" aspects-dbt
+  rm -rf /tmp/dbt-repository
+  echo "${wanted_source}" > "${SOURCE_FILE}"
 fi
 
 cd aspects-dbt

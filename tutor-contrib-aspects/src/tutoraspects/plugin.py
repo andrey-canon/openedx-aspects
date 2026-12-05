@@ -210,6 +210,18 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         ("ASPECTS_XAPI_S3_ENDPOINT", ""),
         ("ASPECTS_XAPI_S3_SINK_MAX_EVENTS", "10000"),
         ("ASPECTS_XAPI_S3_SINK_TIMEOUT_SECS", "600"),
+        # pip requirement for xapi-db-load, the test data generator installed in
+        # the aspects image. Any pip requirement works, e.g. a git URL with a ref
+        # and "#subdirectory=" to install it from a folder of another repository.
+        # It points at the xapi-db-load folder of the openedx-aspects monorepo.
+        # For this POC it is the fork and branch the monorepo lives in; it
+        # should be openedx/openedx-aspects at the xapi-db-load release tag
+        # once per-package tags exist, which this POC doesn't implement.
+        (
+            "ASPECTS_XAPI_DB_LOAD_REQUIREMENT",
+            "git+https://github.com/andrey-canon/openedx-aspects"
+            "@and/monorepo-ci-per-folder#subdirectory=xapi-db-load",
+        ),
         ("ASPECTS_VECTOR_DATABASE", "openedx"),
         ("ASPECTS_VECTOR_RAW_TRACKING_LOGS_TABLE", "_tracking"),
         ("ASPECTS_VECTOR_AGGREGATOR_PORT", "6000"),
@@ -431,8 +443,15 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # DBT_PROFILE_* settings get passed into the dbt_profile.yml file.
         # For now we are pulling this from github, which should allow maximum
         # flexibility for forking, running branches, specific versions, etc.
-        ("DBT_REPOSITORY", "https://github.com/openedx/aspects-dbt"),
-        ("DBT_BRANCH", "v9.0.0"),
+        # The default is the aspects-dbt folder of the openedx-aspects monorepo.
+        # For this POC it is the fork and branch the monorepo lives in; it
+        # should be openedx/openedx-aspects at the aspects-dbt release tag
+        # once per-package tags exist, which this POC doesn't implement.
+        ("DBT_REPOSITORY", "https://github.com/andrey-canon/openedx-aspects"),
+        ("DBT_BRANCH", "and/monorepo-ci-per-folder"),
+        # Path of the dbt project inside DBT_REPOSITORY. Empty means the
+        # repository root, e.g. for an operator's own dbt repository.
+        ("DBT_SUBDIRECTORY", "aspects-dbt"),
         ("DBT_SSH_KEY", ""),
         ("DBT_STATE_DIR", "/app/aspects-dbt/state"),
         ("DBT_PROFILES_DIR", "/app/aspects/dbt/"),
