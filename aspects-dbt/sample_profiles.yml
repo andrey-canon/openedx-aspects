@@ -1,0 +1,11 @@
+aspects: # this needs to match the profile in your dbt_project.yml file
+  target: prod
+  outputs:
+    prod:
+      type: clickhouse
+      schema: xapi
+      host: localhost
+      port: 8123
+      user: ch_admin
+      password: ''
+      secure: False

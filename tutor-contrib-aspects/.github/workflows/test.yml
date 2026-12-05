@@ -1,0 +1,39 @@
+name: Run all tests & checks
+
+on:
+  pull_request:
+    branches: [main]
+  # So the release workflow can run every check before it publishes anything.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install development dependencies
+        run: uv sync --locked --group dev
+
+      - name: Static code analysis
+        run: uv run make test-lint
+
+      - name: Code formatting
+        run: uv run make test-format
+
+      - name: Package tests
+        run: uv run make test-pythonpackage
+
+      # Enable step when test-install.sh is implemented
+      # - name: Plugin installation & rendering checks
+      #   run: make test-install

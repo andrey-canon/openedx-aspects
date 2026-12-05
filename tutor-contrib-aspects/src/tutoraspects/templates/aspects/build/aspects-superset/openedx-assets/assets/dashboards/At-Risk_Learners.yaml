@@ -1,0 +1,1342 @@
+_file_name: At-Risk_Learners.yaml
+_roles:
+- '{{ SUPERSET_ROLES_MAPPING.instructor }}'
+certification_details: null
+certified_by: null
+css: ''
+dashboard_title: At-Risk Learners
+description: null
+metadata:
+  chart_configuration:
+    '103':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 103
+    '117':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 117
+    '133':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 133
+    '137':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 153
+        - 155
+        scope: global
+      id: 137
+    '15':
+      crossFilters:
+        chartsInScope:
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 15
+    '153':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 155
+        scope: global
+      id: 153
+    '155':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        scope: global
+      id: 155
+    '19':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 19
+    '27':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 27
+    '35':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 35
+    '37':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 37
+    '39':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 41
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 39
+    '41':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 63
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 41
+    '63':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 67
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 63
+    '67':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 69
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 67
+    '69':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 81
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 69
+    '81':
+      crossFilters:
+        chartsInScope:
+        - 15
+        - 19
+        - 27
+        - 35
+        - 37
+        - 39
+        - 41
+        - 63
+        - 67
+        - 69
+        - 103
+        - 117
+        - 133
+        - 137
+        - 153
+        - 155
+        scope: global
+      id: 81
+  color_scheme: aspects_default
+  color_scheme_domain:
+  - '#29A399'
+  - '#7B144D'
+  - '#F4661F'
+  - '#3B3B3B'
+  - '#9F81CF'
+  - '#11406A'
+  cross_filters_enabled: true
+  expanded_slices:
+    '35': true
+  global_chart_configuration:
+    chartsInScope:
+    - 15
+    - 19
+    - 27
+    - 35
+    - 37
+    - 39
+    - 41
+    - 63
+    - 67
+    - 69
+    - 81
+    - 103
+    - 117
+    - 133
+    - 137
+    - 153
+    - 155
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+  label_colors: {}
+  map_label_colors: {}
+  native_filter_configuration:
+  - cascadeParentIds:
+    - NATIVE_FILTER-_isF30QLx
+    chartsInScope:
+    - 122
+    - 173
+    - 408
+    - 499
+    - 556
+    - 592
+    - 605
+    - 672
+    - 713
+    - 748
+    - 760
+    - 832
+    - 1031
+    - 1033
+    - 1100
+    - 1126
+    - 1180
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-BlR-Ig6ob
+    name: Organization
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-CRJ0LHIfEa
+    - TAB-GeKBNaKbHg
+    - TAB-T3nFxdINB
+    - TAB-ez_vuoah8
+    - TAB-YFvF29I04
+    - TAB-nWjLboV5Q
+    - TAB-s_n47Pk1I
+    targets:
+    - column:
+        name: org
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-BlR-Ig6ob
+    chartsInScope:
+    - 122
+    - 173
+    - 408
+    - 499
+    - 556
+    - 592
+    - 605
+    - 672
+    - 713
+    - 748
+    - 760
+    - 832
+    - 1031
+    - 1033
+    - 1100
+    - 1126
+    - 1180
+    controlValues:
+      defaultToFirstItem: true
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-_isF30QLx
+    name: Course Name
+    requiredFirst: true
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-CRJ0LHIfEa
+    - TAB-GeKBNaKbHg
+    - TAB-T3nFxdINB
+    - TAB-ez_vuoah8
+    - TAB-YFvF29I04
+    - TAB-nWjLboV5Q
+    - TAB-s_n47Pk1I
+    targets:
+    - column:
+        name: course_name
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - cascadeParentIds:
+    - NATIVE_FILTER-BlR-Ig6ob
+    - NATIVE_FILTER-_isF30QLx
+    chartsInScope:
+    - 133
+    - 138
+    - 139
+    - 145
+    - 156
+    - 162
+    - 163
+    - 165
+    - 168
+    - 171
+    - 177
+    - 178
+    - 179
+    - 183
+    - 188
+    - 190
+    - 191
+    controlValues:
+      defaultToFirstItem: false
+      enableEmptyFilter: false
+      inverseSelection: false
+      multiSelect: false
+      searchAllOptions: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_select
+    id: NATIVE_FILTER-MvQWFRvrn
+    name: Course Run
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope:
+    - TAB-CRJ0LHIfEa
+    - TAB-GeKBNaKbHg
+    - TAB-T3nFxdINB
+    - TAB-ez_vuoah8
+    - TAB-YFvF29I04
+    - TAB-nWjLboV5Q
+    - TAB-s_n47Pk1I
+    targets:
+    - column:
+        name: course_run
+      datasetUuid: 38488934-35ee-5404-9acc-7e67626ddfae
+    type: NATIVE_FILTER
+  - chartsInScope: []
+    description: ''
+    id: NATIVE_FILTER_DIVIDER-QxpnGQLTu
+    scope:
+      excluded: []
+      rootPath:
+      - ROOT_ID
+    tabsInScope: []
+    title: Time filter
+    type: DIVIDER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 138
+    - 145
+    - 156
+    - 162
+    - 165
+    - 177
+    - 183
+    - 188
+    - 190
+    - 191
+    controlValues:
+      enableEmptyFilter: false
+    defaultDataMask:
+      extraFormData: {}
+      filterState: {}
+      ownState: {}
+    description: ''
+    filterType: filter_time
+    id: NATIVE_FILTER-5Hw7wF_4w
+    name: Date
+    scope:
+      excluded:
+      - 117
+      - 15
+      - 63
+      - 27
+      rootPath:
+      - TAB-GeKBNaKbHg
+      - TAB-ez_vuoah8
+      - TAB-YFvF29I04
+    tabsInScope:
+    - TAB-CRJ0LHIfEa
+    - TAB-GeKBNaKbHg
+    - TAB-T3nFxdINB
+    - TAB-ez_vuoah8
+    - TAB-YFvF29I04
+    targets:
+    - {}
+    type: NATIVE_FILTER
+  - cascadeParentIds: []
+    chartsInScope:
+    - 173
+    - 408
+    - 713
+    - 832
+    controlValues:
+      enableEmptyFilter: false
+    defaultDataMask:
+      extraFormData:
+        time_grain_sqla: P1M
+      filterState:
+        label: Month
+        value:
+        - P1M
+    description: ''
+    filterType: filter_timegrain
+    id: NATIVE_FILTER-CiD8Fz5JLHaw7NXtx_M1b
+    name: Time Grain
+    scope:
+      excluded:
+      - 117
+      - 39
+      - 15
+      - 67
+      - 19
+      - 63
+      - 37
+      - 133
+      - 81
+      - 137
+      - 27
+      - 35
+      rootPath:
+      - TAB-s_n47Pk1I
+      - TAB-CRJ0LHIfEa
+      - TAB-T3nFxdINB
+    tabsInScope:
+    - TAB-CRJ0LHIfEa
+    - TAB-GeKBNaKbHg
+    - TAB-s_n47Pk1I
+    targets:
+    - datasetUuid: 92eadc61-2931-577e-95b7-34adb1a8f515
+    type: NATIVE_FILTER
+  refresh_frequency: 0
+  shared_label_colors:
+  - Number of Learners
+  - Total Learners
+  timed_refresh_immune_slices: []
+position:
+  CHART-LmLX-39lXb:
+    children: []
+    id: CHART-LmLX-39lXb
+    meta:
+      chartId: 117
+      height: 72
+      sliceName: Partial and Full Video Views
+      uuid: 2232c302-cd41-406f-a45d-0f674344166b
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    - ROW-pj0KcXt7oq
+    type: CHART
+  CHART-NSSaeQX_nX:
+    children: []
+    id: CHART-NSSaeQX_nX
+    meta:
+      chartId: 39
+      height: 50
+      sliceName: Video Engagement
+      uuid: 8266ce91-d0b3-4c3b-aa3d-2be4d90e64a8
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    - ROW-T9vq0VtrCv
+    type: CHART
+  CHART-explore-2108-1:
+    children: []
+    id: CHART-explore-2108-1
+    meta:
+      chartId: 15
+      height: 62
+      sliceName: Problem Engagement per Section/Subsection
+      uuid: 5015477d-d166-4823-868d-c7883d195bab
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    - ROW-fYHQDhzd8
+    type: CHART
+  CHART-explore-2128-1:
+    children: []
+    id: CHART-explore-2128-1
+    meta:
+      chartId: 67
+      height: 50
+      sliceName: Learners
+      uuid: 447a194b-dbed-4a82-a899-2df8e01e84b1
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-s_n47Pk1I
+    - ROW-vQrzBOW17
+    type: CHART
+  CHART-explore-2148-1:
+    children: []
+    id: CHART-explore-2148-1
+    meta:
+      chartId: 41
+      height: 50
+      sliceName: Last Visit Date
+      uuid: 6c2b1008-96c9-426d-b2fe-68aa1de7b10d
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-s_n47Pk1I
+    - ROW-_1cvZEW57f
+    type: CHART
+  CHART-explore-2168-1:
+    children: []
+    id: CHART-explore-2168-1
+    meta:
+      chartId: 19
+      height: 50
+      sliceName: Enrollees by Enrollment Track
+      uuid: f8beeb8c-b35c-47fc-8370-96b493f9c1b8
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-CRJ0LHIfEa
+    - ROW-D_nOy1UKS
+    type: CHART
+  CHART-explore-2188-1:
+    children: []
+    id: CHART-explore-2188-1
+    meta:
+      chartId: 63
+      height: 63
+      sliceName: Page Engagement per Section/Subsection
+      uuid: 29a5cf7e-41cd-4b60-a63a-c921d6ebd997
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    - ROW-7jAvXwI_a
+    type: CHART
+  CHART-explore-2208-1:
+    children: []
+    id: CHART-explore-2208-1
+    meta:
+      chartId: 37
+      height: 50
+      sliceName: Section Summary
+      uuid: eec3a432-153f-42bc-8d37-52b200a77acd
+      width: 5
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    - ROW-UGAqBjUIm
+    type: CHART
+  CHART-explore-2209-1:
+    children: []
+    id: CHART-explore-2209-1
+    meta:
+      chartId: 69
+      height: 50
+      sliceName: Cumulative Interactions
+      uuid: 3a22091f-4686-4a1d-a66d-b36541844b36
+      width: 7
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    - ROW-UGAqBjUIm
+    type: CHART
+  CHART-explore-2210-1:
+    children: []
+    id: CHART-explore-2210-1
+    meta:
+      chartId: 133
+      height: 50
+      sliceName: Subsection Summary
+      uuid: f60f12f3-f4f1-41af-8b10-d2cf3cb94f69
+      width: 5
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    - ROW-i530N_eO4
+    type: CHART
+  CHART-explore-2211-1:
+    children: []
+    id: CHART-explore-2211-1
+    meta:
+      chartId: 153
+      height: 50
+      sliceName: Page Engagement Over Time
+      uuid: ffa98e7f-7bed-4435-a1c1-472a46a4d269
+      width: 7
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    - ROW-i530N_eO4
+    type: CHART
+  CHART-explore-2664-1:
+    children: []
+    id: CHART-explore-2664-1
+    meta:
+      chartId: 81
+      height: 50
+      sliceName: Problem Attempts
+      uuid: d3b9fa1e-f0ab-41e5-9705-27c7c58e620c
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    - ROW-5pIDk-rQ-
+    type: CHART
+  CHART-explore-2665-1:
+    children: []
+    id: CHART-explore-2665-1
+    meta:
+      chartId: 137
+      height: 50
+      sliceName: Problem Results
+      uuid: 003e60b9-907d-4002-bf2e-7d315225ec29
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    - ROW-5pIDk-rQ-
+    type: CHART
+  CHART-explore-2707-1:
+    children: []
+    id: CHART-explore-2707-1
+    meta:
+      chartId: 27
+      height: 64
+      sliceName: Video Engagement per Section/Subsection
+      uuid: 5d0329f4-2a4a-4cd4-8b4e-926568d1bbcc
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    - ROW-k5DFxNHkp
+    type: CHART
+  CHART-explore-2708-1:
+    children: []
+    id: CHART-explore-2708-1
+    meta:
+      chartId: 35
+      height: 50
+      sliceName: Watched Video Segments
+      uuid: a7947bdb-65a2-49ed-815e-850423bfeacc
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    - ROW-TggrOtS67
+    type: CHART
+  CHART-explore-2785-1:
+    children: []
+    id: CHART-explore-2785-1
+    meta:
+      chartId: 103
+      height: 50
+      sliceName: Enrollment Dates
+      uuid: ded61855-48ea-4705-9385-690bf7dba53b
+      width: 6
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-CRJ0LHIfEa
+    - ROW-D_nOy1UKS
+    type: CHART
+  CHART-explore-2805-1:
+    children: []
+    id: CHART-explore-2805-1
+    meta:
+      chartId: 155
+      height: 50
+      sliceName: Distribution of Course Grades
+      uuid: cd3479d8-3574-4b77-9e1e-2ad176989b4d
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-nWjLboV5Q
+    - ROW-l6jLJIdb1
+    type: CHART
+  DASHBOARD_VERSION_KEY: v2
+  GRID_ID:
+    children:
+    - TABS-7McownEo06
+    id: GRID_ID
+    parents:
+    - ROOT_ID
+    type: GRID
+  HEADER_ID:
+    id: HEADER_ID
+    meta:
+      text: At-Risk Learners
+    type: HEADER
+  MARKDOWN-mH--KD6qFl:
+    children: []
+    id: MARKDOWN-mH--KD6qFl
+    meta:
+      code: '{{ASPECTS_LEARNER_GROUPS_HELP_MARKDOWN}}'
+      height: 50
+      width: 12
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-1sC34gQvt
+    - ROW-duj4-KVlBB
+    type: MARKDOWN
+  ROOT_ID:
+    children:
+    - GRID_ID
+    id: ROOT_ID
+    type: ROOT
+  ROW-5pIDk-rQ-:
+    children:
+    - CHART-explore-2664-1
+    id: ROW-5pIDk-rQ-
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    type: ROW
+  ROW-7jAvXwI_a:
+    children:
+    - CHART-explore-2188-1
+    id: ROW-7jAvXwI_a
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    type: ROW
+  ROW-D_nOy1UKS:
+    children:
+    - CHART-explore-2168-1
+    - CHART-explore-2785-1
+    id: ROW-D_nOy1UKS
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-CRJ0LHIfEa
+    type: ROW
+  ROW-T9vq0VtrCv:
+    children:
+    - CHART-NSSaeQX_nX
+    id: ROW-T9vq0VtrCv
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    type: ROW
+  ROW-TggrOtS67:
+    children:
+    - CHART-explore-2708-1
+    id: ROW-TggrOtS67
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    type: ROW
+  ROW-UGAqBjUIm:
+    children:
+    - CHART-explore-2208-1
+    - CHART-explore-2209-1
+    id: ROW-UGAqBjUIm
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    type: ROW
+  ROW-_1cvZEW57f:
+    children:
+    - CHART-explore-2148-1
+    id: ROW-_1cvZEW57f
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-s_n47Pk1I
+    type: ROW
+  ROW-duj4-KVlBB:
+    children:
+    - MARKDOWN-mH--KD6qFl
+    id: ROW-duj4-KVlBB
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-1sC34gQvt
+    type: ROW
+  ROW-fYHQDhzd8:
+    children:
+    - CHART-explore-2108-1
+    id: ROW-fYHQDhzd8
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    type: ROW
+  ROW-i530N_eO4:
+    children:
+    - CHART-explore-2210-1
+    - CHART-explore-2211-1
+    id: ROW-i530N_eO4
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-GeKBNaKbHg
+    type: ROW
+  ROW-k5DFxNHkp:
+    children:
+    - CHART-explore-2707-1
+    id: ROW-k5DFxNHkp
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    type: ROW
+  ROW-l6jLJIdb1:
+    children:
+    - CHART-explore-2805-1
+    id: ROW-l6jLJIdb1
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-nWjLboV5Q
+    type: ROW
+  ROW-pj0KcXt7oq:
+    children:
+    - CHART-LmLX-39lXb
+    id: ROW-pj0KcXt7oq
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-YFvF29I04
+    type: ROW
+  ROW-vQrzBOW17:
+    children:
+    - CHART-explore-2128-1
+    id: ROW-vQrzBOW17
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-s_n47Pk1I
+    type: ROW
+  ROW-xWrCAiCUg:
+    children:
+    - CHART-explore-2665-1
+    id: ROW-xWrCAiCUg
+    meta:
+      background: BACKGROUND_TRANSPARENT
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    - TAB-ez_vuoah8
+    type: ROW
+  TAB-1sC34gQvt:
+    children:
+    - ROW-duj4-KVlBB
+    id: TAB-1sC34gQvt
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Help
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    type: TAB
+  TAB-CRJ0LHIfEa:
+    children:
+    - ROW-D_nOy1UKS
+    id: TAB-CRJ0LHIfEa
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Enrollment
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    type: TAB
+  TAB-GeKBNaKbHg:
+    children:
+    - ROW-7jAvXwI_a
+    - ROW-UGAqBjUIm
+    - ROW-i530N_eO4
+    id: TAB-GeKBNaKbHg
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Pages
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    type: TAB
+  TAB-T3nFxdINB:
+    children:
+    - TABS-OsW2n-dsFI
+    id: TAB-T3nFxdINB
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Engagement
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    type: TAB
+  TAB-YFvF29I04:
+    children:
+    - ROW-k5DFxNHkp
+    - ROW-T9vq0VtrCv
+    - ROW-pj0KcXt7oq
+    - ROW-TggrOtS67
+    id: TAB-YFvF29I04
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Videos
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    type: TAB
+  TAB-ez_vuoah8:
+    children:
+    - ROW-fYHQDhzd8
+    - ROW-5pIDk-rQ-
+    - ROW-xWrCAiCUg
+    id: TAB-ez_vuoah8
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Problems
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    - TABS-OsW2n-dsFI
+    type: TAB
+  TAB-nWjLboV5Q:
+    children:
+    - ROW-l6jLJIdb1
+    id: TAB-nWjLboV5Q
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Performance
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    type: TAB
+  TAB-s_n47Pk1I:
+    children:
+    - ROW-vQrzBOW17
+    - ROW-_1cvZEW57f
+    id: TAB-s_n47Pk1I
+    meta:
+      defaultText: Tab title
+      placeholder: Tab title
+      text: Overview
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    type: TAB
+  TABS-7McownEo06:
+    children:
+    - TAB-s_n47Pk1I
+    - TAB-CRJ0LHIfEa
+    - TAB-T3nFxdINB
+    - TAB-nWjLboV5Q
+    - TAB-1sC34gQvt
+    id: TABS-7McownEo06
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    type: TABS
+  TABS-OsW2n-dsFI:
+    children:
+    - TAB-GeKBNaKbHg
+    - TAB-ez_vuoah8
+    - TAB-YFvF29I04
+    id: TABS-OsW2n-dsFI
+    meta: {}
+    parents:
+    - ROOT_ID
+    - GRID_ID
+    - TABS-7McownEo06
+    - TAB-T3nFxdINB
+    type: TABS
+published: true
+slug: learner-groups
+tags:
+- original
+theme_uuid: null
+uuid: 8661d20c-cee6-4245-9fcc-610daea5fd24
+version: 1.0.0
