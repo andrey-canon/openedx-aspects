@@ -3,9 +3,14 @@
 # xapi-db-load from, so the integration logs show which code is under test,
 # and fail when one of them doesn't come from its monorepo folder.
 # Run after `tutor images build`.
+# Usage: show-package-sources.sh [local|dev]  (dev checks the openedx-dev image)
 set -euo pipefail
 
-openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX)
+if [ "${1:-local}" = dev ]; then
+  openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX_DEV)
+else
+  openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX)
+fi
 aspects_image=$(tutor config printvalue DOCKER_IMAGE_ASPECTS)
 dbt_repository=$(tutor config printvalue DBT_REPOSITORY)
 dbt_branch=$(tutor config printvalue DBT_BRANCH)

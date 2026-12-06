@@ -113,6 +113,101 @@ jobs:
       - name: Tutor stop
         run: uv run tutor local stop
 
+  dev:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - name: Install python reqs
+        run: uv sync --locked --group dev --group ci
+      - name: Point Tutor at the ghcr.io image cache
+        run: .ci/tutor-ci-images.sh "ghcr.io/${{ github.repository }}"
+      # GITHUB_TOKEN can read packages published by this repo's workflows, so
+      # this works even while the ghcr.io packages are private. Fork PRs get a
+      # read-only token, which is all that is needed to pull the cache.
+      - name: Log in to GitHub Container Registry
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || \
+            echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
+      - name: Tutor config save
+        run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=ralph
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Free Disk Space (Ubuntu)
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
+        with:
+          # this might remove tools that are actually needed,
+          # if set to "true" but frees about 6 GB
+          tool-cache: false
+
+          # all of these default to true, but feel free to set to
+          # "false" if necessary for your workflow
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          swap-storage: true
+      - name: Tutor build openedx
+        run: uv run tutor images build openedx-dev aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh dev
+      - name: Tutor start + init
+        uses: ./.github/actions/tutor-init-cached
+        with:
+          mode: dev
+      - name: Test alembic
+        run: |
+          uv run tutor dev do alembic -c "downgrade base"
+          uv run tutor dev do alembic -c "upgrade head"
+      - name: Init clickhouse
+        run: uv run tutor dev do init-clickhouse
+      # This should:
+      # 1. Run all models, since alembic test removed our state
+      # 2. Find no models on the first run, state should now be up to date now
+      # 3. Force run all models
+      # 4. Successfully run tests
+      - name: Test dbt
+        run: |
+          uv run tutor dev do dbt -c "run"
+          uv run tutor dev do dbt -c "run"
+          uv run tutor dev do dbt --only_changed False -c "run"
+          uv run tutor dev do dbt --only_changed False -c "test"
+      - name: Load test
+        run: uv run tutor dev do load-xapi-test-data
+      - name: Check known answers
+        run: uv run tutor dev do check-known-answers
+      - name: Import demo course
+        run: uv run tutor dev do importdemocourse
+      - name: Test commands
+        run: |
+          uv run tutor dev do dump-data-to-clickhouse --options "--object course_overviews --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object catalog_pathway --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object pathway_enrollment --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object student_competency_status --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object student_competency_course_status --force"
+          uv run make extract_translations
+          uv run tutor dev do import-assets
+      - name: Performance metrics
+        run: |
+          uv run tutor dev do performance-metrics --fail_on_error --org OpenedX --course_name "course-v1:OpenedX+DemoX+DemoCourse"
+          uv run tutor dev do performance-metrics --fail_on_error --org OpenedX
+          uv run tutor dev do performance-metrics --fail_on_error
+      - name: Tutor stop
+        run: uv run tutor dev stop
+
   local-vector:
     runs-on: ubuntu-latest
     defaults:
@@ -216,3 +311,105 @@ jobs:
           cat /etc/docker/daemon.json || true
       - name: Tutor stop
         run: uv run tutor local stop
+
+  dev-vector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          python-version: "3.12"
+      - name: Install python reqs
+        run: uv sync --locked --group dev --group ci
+      - name: Point Tutor at the ghcr.io image cache
+        run: .ci/tutor-ci-images.sh "ghcr.io/${{ github.repository }}"
+      # GITHUB_TOKEN can read packages published by this repo's workflows, so
+      # this works even while the ghcr.io packages are private. Fork PRs get a
+      # read-only token, which is all that is needed to pull the cache.
+      - name: Log in to GitHub Container Registry
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin || \
+            echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
+      - name: Tutor config save
+        run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=vector
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
+      - name: Confirm DB
+        # This should be "openedx"
+        run: uv run tutor config printvalue ASPECTS_XAPI_DATABASE
+      - name: Setup Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Free Disk Space (Ubuntu)
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
+        with:
+          # this might remove tools that are actually needed,
+          # if set to "true" but frees about 6 GB
+          tool-cache: false
+
+          # all of these default to true, but feel free to set to
+          # "false" if necessary for your workflow
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          swap-storage: true
+      - name: Tutor build openedx
+        run: uv run tutor images build openedx-dev aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh dev
+      - name: Tutor start + init
+        uses: ./.github/actions/tutor-init-cached
+        with:
+          mode: dev
+      - name: Test alembic
+        run: |
+          uv run tutor dev do alembic -c "downgrade base"
+          uv run tutor dev do alembic -c "upgrade head"
+      - name: Init clickhouse
+        run: uv run tutor dev do init-clickhouse
+      # This should:
+      # 1. Run all models, since alembic test removed our state
+      # 2. Find no models on the first run, state should now be up to date now
+      # 3. Force run all models
+      # 4. Successfully run tests
+      - name: Test dbt
+        run: |
+          uv run tutor dev do dbt -c "run"
+          uv run tutor dev do dbt -c "run"
+          uv run tutor dev do dbt --only_changed False -c "run"
+          uv run tutor dev do dbt --only_changed False -c "test"
+      - name: Load test
+        run: uv run tutor dev do load-xapi-test-data
+      - name: Check known answers
+        run: uv run tutor dev do check-known-answers
+      - name: Import demo course
+        run: uv run tutor dev do importdemocourse
+      - name: Test commands
+        run: |
+          uv run tutor dev do dump-data-to-clickhouse --options "--object course_overviews --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object catalog_pathway --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object pathway_enrollment --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object student_competency_status --force"
+          uv run tutor dev do dump-data-to-clickhouse --options "--object student_competency_course_status --force"
+          uv run make extract_translations
+          uv run tutor dev do import-assets
+      - name: Performance metrics
+        run: uv run tutor dev do performance-metrics --fail_on_error
+      - name: Vector logs
+        if: failure()
+        run: |
+          uv run tutor dev logs --tail 300 vector
+          # Docker's log settings: non-blocking mode drops lines when its buffer is full.
+          docker info --format 'logging driver: {{.LoggingDriver}}'
+          cat /etc/docker/daemon.json || true
+      - name: Tutor stop
+        run: uv run tutor dev stop
