@@ -7,6 +7,11 @@ name: "tutor-contrib-aspects: Tutor Integration Test"
 on:
   pull_request:
 
+# A new commit makes the run of the previous one stale: cancel it.
+concurrency:
+  group: tutor-contrib-aspects-integration-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 env:
   TUTOR_ROOT: ./.ci/
 
@@ -19,6 +24,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -112,6 +121,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:

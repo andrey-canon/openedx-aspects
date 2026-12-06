@@ -41,7 +41,7 @@ permissions:
 
 # Never build the same tag twice at once; a newer run supersedes a running one.
 concurrency:
-  group: build-ci-cache
+  group: tutor-contrib-aspects-build-ci-cache
   cancel-in-progress: true
 
 env:

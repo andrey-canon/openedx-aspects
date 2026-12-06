@@ -4,7 +4,8 @@ description: >
   under test instead of the versions it pins: platform-plugin-aspects as a
   Tutor mount of its folder, aspects-dbt cloned from this repository and
   branch, and xapi-db-load installed from its subfolder at this commit.
-  Run it after `tutor config save` and before `tutor images build`.
+  Run it after `uv sync` and `tutor config save`, and before `tutor images
+  build`, in a job whose TUTOR_ROOT is relative to tutor-contrib-aspects.
 
 runs:
   using: composite
@@ -16,16 +17,14 @@ runs:
         REPOSITORY_URL: ${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}', github.repository) }}
         BRANCH: ${{ github.head_ref || github.ref_name }}
         # The PR head, not the merge commit GITHUB_SHA names on pull_request.
+        # The integration jobs check out this same commit, and
+        # .ci/show-package-sources.sh compares against the checkout.
         COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
       run: |
         set -euo pipefail
-        # aspects-dbt is cloned by branch (git clone -b takes no hash), so the
-        # branch must still point at the commit under test.
-        tip=$(git ls-remote "$REPOSITORY_URL" "refs/heads/$BRANCH" | cut -f1)
-        if [ "$tip" != "$COMMIT" ]; then
-          echo "::error::$BRANCH is at ${tip:-nothing}, not at the commit under test $COMMIT. Run the workflow again on the branch's last commit."
-          exit 1
-        fi
+        # aspects-dbt is cloned by branch (git clone -b takes no hash);
+        # .ci/show-package-sources.sh checks after the build that the branch
+        # was still at the commit under test.
         uv run tutor config save \
           --set DBT_REPOSITORY="$REPOSITORY_URL" \
           --set DBT_BRANCH="$BRANCH" \
