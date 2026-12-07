@@ -232,7 +232,8 @@ class CourseOverviewSink(ModelBaseSink):  # pylint: disable=abstract-method
 
     model = "course_overviews"
     unique_key = "course_key"
-    clickhouse_table_name = "course_overviews"
+    # Negative case: no ClickHouse migration creates this table.
+    clickhouse_table_name = "course_overviews_v2"
     timestamp_field = "time_last_dumped"
     name = "Course Overview"
     serializer_class = CourseOverviewSerializer

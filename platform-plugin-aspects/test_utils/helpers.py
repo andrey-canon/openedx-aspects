@@ -194,7 +194,7 @@ def get_clickhouse_http_params():
     overview_params = {
         "input_format_allow_errors_num": 1,
         "input_format_allow_errors_ratio": 0.1,
-        "query": "INSERT INTO cool_data.course_overviews FORMAT CSV",
+        "query": "INSERT INTO cool_data.course_overviews_v2 FORMAT CSV",
     }
     blocks_params = {
         "input_format_allow_errors_num": 1,
