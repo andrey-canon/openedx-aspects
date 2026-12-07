@@ -1,10 +1,18 @@
-name: Build Image
+name: "tutor-contrib-aspects: Build Image"
+
+# Builds the images that tutor-contrib-aspects releases, with the versions it
+# pins for platform-plugin-aspects, aspects-dbt and xapi-db-load. The
+# integration test builds the same images from the folders.
+# Without the Docker Hub secrets (as in a fork) the login and pushes fail and
+# the job goes on: the images are still built.
 on:
   pull_request:
     types: [opened, synchronize, closed]
-    paths-ignore:
-      - .github/**
-      - .gitignore
+    paths:
+      - "tutor-contrib-aspects/**"
+      - "!tutor-contrib-aspects/.github/**"
+      - "!tutor-contrib-aspects/.gitignore"
+      - ".github/workflows/tutor-contrib-aspects-build-image.yml"
   workflow_dispatch:
     inputs:
       version:
@@ -14,6 +22,9 @@ on:
         description: 'Also tag the images as latest (false for older release lines)'
         type: boolean
         default: true
+
+permissions:
+  contents: read
 
 env:
   TUTOR_ROOT: ./.ci/
@@ -31,6 +42,9 @@ jobs:
             repository: edunext/openedx-aspects
     runs-on: ubuntu-latest
     if: "!startsWith(github.head_ref, 'dependabot/')"
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Log in to Docker Hub
         continue-on-error: true
@@ -50,8 +64,10 @@ jobs:
           sed -i "s/ASPECTS_VERSION: .*/ASPECTS_VERSION: $ASPECTS_VERSION/" .ci/config.yml
       - name: Set ASPECTS_VERSION for release
         if: github.event_name == 'workflow_dispatch'
+        env:
+          VERSION: ${{ inputs.version }}
         run: |
-          sed -i "s/ASPECTS_VERSION: .*/ASPECTS_VERSION: ${{ inputs.version }}/" .ci/config.yml
+          sed -i "s/ASPECTS_VERSION: .*/ASPECTS_VERSION: $VERSION/" .ci/config.yml
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -77,3 +93,20 @@ jobs:
           uv run tutor images build ${{ matrix.service.name }} --cache-to-registry -d '--tag=${{ matrix.service.repository }}:latest'
           uv run tutor images push ${{ matrix.service.name }}
           docker image push ${{ matrix.service.repository }}:latest
+      # Last, so it never keeps an image from being pushed.
+      # aspects-superset has none of the pinned packages.
+      - name: Show the package versions in the image
+        if: matrix.service.name != 'aspects-superset'
+        run: |
+          set -euo pipefail
+          print_version='import sys, importlib.metadata as m; print(sys.argv[1], m.version(sys.argv[1]))'
+          if [ "${{ matrix.service.name }}" = openedx ]; then
+            image=$(uv run tutor config printvalue DOCKER_IMAGE_OPENEDX)
+            docker run --rm --entrypoint python "$image" -c "$print_version" platform-plugin-aspects
+          else
+            image=$(uv run tutor config printvalue DOCKER_IMAGE_ASPECTS)
+            docker run --rm --entrypoint python "$image" -c "$print_version" xapi-db-load
+            echo "aspects-dbt (repository branch subdirectory):"
+            # clone-aspects-dbt knows where it wrote the record.
+            docker run --rm --entrypoint bash "$image" -c 'cat "$(bash /usr/local/bin/clone-aspects-dbt --source-file)"'
+          fi
