@@ -215,9 +215,6 @@ jobs:
     defaults:
       run:
         working-directory: tutor-contrib-aspects
-    env:
-      # CI-only plugins, see .ci/plugins/.
-      TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/tutor-contrib-aspects/.ci/plugins
     steps:
       - name: Free Disk Space (Ubuntu)
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
@@ -261,8 +258,10 @@ jobs:
           kustomize: 5.0.0
           helmv3: 3.7.2
           kubeconform: 0.4.13
+          # A Docker action: it runs from the workspace root, not from the
+          # job's working directory.
           command: |
-            kustomize build tutor-contrib-aspects/.ci/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
+            kustomize build tutor-contrib-aspects/$TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Log in to GitHub Container Registry
@@ -650,9 +649,6 @@ jobs:
     defaults:
       run:
         working-directory: tutor-contrib-aspects
-    env:
-      # CI-only plugins, see .ci/plugins/.
-      TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/tutor-contrib-aspects/.ci/plugins
     steps:
       - name: Free Disk Space (Ubuntu)
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
@@ -697,8 +693,10 @@ jobs:
           kustomize: 5.0.0
           helmv3: 3.7.2
           kubeconform: 0.4.13
+          # A Docker action: it runs from the workspace root, not from the
+          # job's working directory.
           command: |
-            kustomize build tutor-contrib-aspects/.ci/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
+            kustomize build tutor-contrib-aspects/$TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Log in to GitHub Container Registry
