@@ -66,7 +66,7 @@ jobs:
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
       - name: Show where the packages come from
-        run: uv run .ci/show-package-sources.sh
+        run: uv run .ci/show-package-sources.sh local
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
@@ -261,7 +261,7 @@ jobs:
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
       - name: Show where the packages come from
-        run: uv run .ci/show-package-sources.sh
+        run: uv run .ci/show-package-sources.sh local
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
