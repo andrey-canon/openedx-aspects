@@ -304,6 +304,8 @@ class InsertCourses(XAPILakeClickhouseAsync):  # pylint: disable=abstract-method
                         str(c["modified"]),
                         dump_id,
                         str(dump_time),
+                        # Negative case: one column more than the table has.
+                        "extra",
                     )
                 )
 
