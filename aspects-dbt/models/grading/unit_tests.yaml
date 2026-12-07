@@ -28,7 +28,7 @@ unit_tests:
         select * from dim_learner_most_recent_course_state_expected
 
   - name: test_dim_student_status
-    model: dim_student_status
+    model: dim_learner_status
     config:
       tags: 'ci'
     given:

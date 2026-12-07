@@ -109,7 +109,7 @@ models:
         data_type: DateTime
         description: "Timestamp, to the second, of the most recent grade write for the learner on the subsection"
 
-  - name: dim_student_status
+  - name: dim_learner_status
     description: "One record per learner per course for the most recent grade and enrollment status"
     columns:
       - name: org
