@@ -14,6 +14,8 @@ concurrency:
 
 env:
   TUTOR_ROOT: ./.ci/
+  # CI-only plugins, see .ci/plugins/.
+  TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/tutor-contrib-aspects/.ci/plugins
 
 jobs:
   local:

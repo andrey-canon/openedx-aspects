@@ -5,7 +5,8 @@ description: >
   Tutor mount of its folder, aspects-dbt cloned from this repository and
   branch, and xapi-db-load installed from its subfolder at this commit.
   Run it after `uv sync` and `tutor config save`, and before `tutor images
-  build`, in a job whose TUTOR_ROOT is relative to tutor-contrib-aspects.
+  build`, in a job whose TUTOR_ROOT is relative to tutor-contrib-aspects and
+  whose TUTOR_PLUGINS_ROOT is tutor-contrib-aspects/.ci/plugins.
 
 runs:
   using: composite
@@ -33,3 +34,6 @@ runs:
         # Tutor mounts any platform-plugin-* folder in the openedx image build,
         # which installs it over the pinned version.
         uv run tutor mounts add "$GITHUB_WORKSPACE/platform-plugin-aspects"
+        # In the openedx-dev image the aspects plugin installs the pinned
+        # version after the mounts: this CI plugin installs the folder again.
+        uv run tutor plugins enable ci_package_folders
