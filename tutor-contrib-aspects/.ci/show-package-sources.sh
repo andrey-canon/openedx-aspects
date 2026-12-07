@@ -2,15 +2,15 @@
 # Print where the built images got platform-plugin-aspects, aspects-dbt and
 # xapi-db-load from, so the integration logs show which code is under test,
 # and fail when one of them doesn't come from its monorepo folder.
-# Run after `tutor images build`; dev checks the openedx-dev image.
+# Run after `tutor images build`, with the openedx image the job built.
 #
-# Usage: .ci/show-package-sources.sh local|dev
+# Usage: .ci/show-package-sources.sh openedx|openedx-dev
 set -euo pipefail
 
 case "${1:-}" in
-  local) openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX) ;;
-  dev) openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX_DEV) ;;
-  *) echo "usage: $0 local|dev" >&2; exit 1 ;;
+  openedx) openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX) ;;
+  openedx-dev) openedx_image=$(tutor config printvalue DOCKER_IMAGE_OPENEDX_DEV) ;;
+  *) echo "usage: $0 openedx|openedx-dev" >&2; exit 1 ;;
 esac
 aspects_image=$(tutor config printvalue DOCKER_IMAGE_ASPECTS)
 dbt_repository=$(tutor config printvalue DBT_REPOSITORY)
