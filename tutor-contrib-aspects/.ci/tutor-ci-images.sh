@@ -10,8 +10,8 @@
 # The images themselves are never pushed: only the BuildKit layer cache is.
 # `tutor images build` always reads from <image>-cache, so with these names in
 # place every build pulls cached layers from ghcr.io and only rebuilds layers
-# whose inputs changed on the branch under test. build-ci-cache.yaml refreshes
-# the cache from main.
+# whose inputs changed on the branch under test. The root workflow
+# tutor-contrib-aspects-build-ci-cache.yml refreshes the cache from main.
 #
 # Usage: .ci/tutor-ci-images.sh ghcr.io/<owner>/<repo> [tag]
 set -euo pipefail

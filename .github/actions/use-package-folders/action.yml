@@ -1,0 +1,39 @@
+name: Use the package folders
+description: >
+  Point the Tutor config of tutor-contrib-aspects at the code of the commit
+  under test instead of the versions it pins: platform-plugin-aspects as a
+  Tutor mount of its folder, aspects-dbt cloned from this repository and
+  branch, and xapi-db-load installed from its subfolder at this commit.
+  Run it after `uv sync` and `tutor config save`, and before `tutor images
+  build`, in a job whose TUTOR_ROOT is relative to tutor-contrib-aspects and
+  whose TUTOR_PLUGINS_ROOT is tutor-contrib-aspects/.ci/plugins.
+
+runs:
+  using: composite
+  steps:
+    - name: Point Tutor at the package folders
+      shell: bash
+      working-directory: tutor-contrib-aspects
+      env:
+        REPOSITORY_URL: ${{ github.event.pull_request.head.repo.clone_url || format('https://github.com/{0}', github.repository) }}
+        BRANCH: ${{ github.head_ref || github.ref_name }}
+        # The PR head, not the merge commit GITHUB_SHA names on pull_request.
+        # The integration jobs check out this same commit, and
+        # .ci/show-package-sources.sh compares against the checkout.
+        COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+      run: |
+        set -euo pipefail
+        # aspects-dbt is cloned by branch (git clone -b takes no hash);
+        # .ci/show-package-sources.sh checks after the build that the branch
+        # was still at the commit under test.
+        uv run tutor config save \
+          --set DBT_REPOSITORY="$REPOSITORY_URL" \
+          --set DBT_BRANCH="$BRANCH" \
+          --set DBT_SUBDIRECTORY=aspects-dbt \
+          --set ASPECTS_XAPI_DB_LOAD_REQUIREMENT="git+$REPOSITORY_URL@$COMMIT#subdirectory=xapi-db-load"
+        # Tutor mounts any platform-plugin-* folder in the openedx image build,
+        # which installs it over the pinned version.
+        uv run tutor mounts add "$GITHUB_WORKSPACE/platform-plugin-aspects"
+        # In the openedx-dev image the aspects plugin installs the pinned
+        # version after the mounts: this CI plugin installs the folder again.
+        uv run tutor plugins enable ci_package_folders

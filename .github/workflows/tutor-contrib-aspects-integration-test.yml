@@ -1,22 +1,35 @@
-name: Tutor Integration Test
+name: "tutor-contrib-aspects: Tutor Integration Test"
 
+# Runs on every pull request: every package of the monorepo is tested end to
+# end. The jobs install platform-plugin-aspects, aspects-dbt and xapi-db-load
+# from their folders at the commit under test (see the use-package-folders
+# action), not the versions pinned by tutor-contrib-aspects.
 on:
   pull_request:
-    paths-ignore:
-      - .github/**
-      - .ci/**
-      - .gitignore
-      - CHANGELOG.md
+
+# A new commit makes the run of the previous one stale: cancel it.
+concurrency:
+  group: tutor-contrib-aspects-integration-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 env:
   TUTOR_ROOT: ./.ci/
+  # CI-only plugins, see .ci/plugins/.
+  TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/tutor-contrib-aspects/.ci/plugins
 
 jobs:
   local:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -34,6 +47,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor config save
         run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=ralph
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Free Disk Space (Ubuntu)
@@ -52,6 +67,8 @@ jobs:
           swap-storage: true
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
@@ -100,9 +117,16 @@ jobs:
 
   dev:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -120,6 +144,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor config save
         run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=ralph
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Free Disk Space (Ubuntu)
@@ -138,6 +164,8 @@ jobs:
           swap-storage: true
       - name: Tutor build openedx
         run: uv run tutor images build openedx-dev aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx-dev
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
@@ -184,9 +212,9 @@ jobs:
 
   k8s:
     runs-on: ubuntu-latest
-    env:
-      # CI-only plugins, see .ci/plugins/.
-      TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/.ci/plugins
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Free Disk Space (Ubuntu)
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
@@ -204,6 +232,10 @@ jobs:
           swap-storage: true
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -217,6 +249,8 @@ jobs:
           # one runner with the Kubernetes control plane.
           uv run tutor plugins enable ci_resources
           uv run tutor config save --set ASPECTS_XAPI_SOURCE=ralph --set RUN_ASPECTS_DOCS=false --set RUN_VECTOR=false
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Run Kubernetes tools
         uses: stefanprodan/kube-tools@49504f5a42faa937ed11d7705b995416f8e55271 # v1
         with:
@@ -224,8 +258,10 @@ jobs:
           kustomize: 5.0.0
           helmv3: 3.7.2
           kubeconform: 0.4.13
+          # A Docker action: it runs from the workspace root, not from the
+          # job's working directory.
           command: |
-            kustomize build $TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
+            kustomize build tutor-contrib-aspects/$TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Log in to GitHub Container Registry
@@ -234,6 +270,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx
       - name: Stop the image builder
         run: |
           # The images are in the local Docker now; the BuildKit container and its cache would
@@ -399,11 +437,19 @@ jobs:
               print_pod_logs "$pod_name"
             done
           done
+
   local-vector:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -421,6 +467,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor config save
         run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=vector
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Confirm DB
         # This should be "openedx"
         run: uv run tutor config printvalue ASPECTS_XAPI_DATABASE
@@ -442,6 +490,8 @@ jobs:
           swap-storage: true
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
@@ -494,9 +544,16 @@ jobs:
 
   dev-vector:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -514,6 +571,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor config save
         run: uv run tutor config save --set ASPECTS_XAPI_SOURCE=vector
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Confirm DB
         # This should be "openedx"
         run: uv run tutor config printvalue ASPECTS_XAPI_DATABASE
@@ -535,6 +594,8 @@ jobs:
           swap-storage: true
       - name: Tutor build openedx
         run: uv run tutor images build openedx-dev aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx-dev
       - name: Tutor start + init
         uses: ./.github/actions/tutor-init-cached
         with:
@@ -585,9 +646,9 @@ jobs:
 
   k8s-vector:
     runs-on: ubuntu-latest
-    env:
-      # CI-only plugins, see .ci/plugins/.
-      TUTOR_PLUGINS_ROOT: ${{ github.workspace }}/.ci/plugins
+    defaults:
+      run:
+        working-directory: tutor-contrib-aspects
     steps:
       - name: Free Disk Space (Ubuntu)
         uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
@@ -605,6 +666,10 @@ jobs:
           swap-storage: true
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR head, the same commit aspects-dbt and xapi-db-load come
+          # from, not the merge with the base branch.
+          ref: ${{ github.event.pull_request.head.sha }}
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -619,6 +684,8 @@ jobs:
           uv run tutor plugins enable ci_resources
           uv run tutor config save --set ASPECTS_XAPI_SOURCE=vector --set RUN_ASPECTS_DOCS=false
           uv run tutor config printvalue ASPECTS_XAPI_DATABASE | grep openedx
+      - name: Use the package folders
+        uses: ./.github/actions/use-package-folders
       - name: Run Kubernetes tools
         uses: stefanprodan/kube-tools@49504f5a42faa937ed11d7705b995416f8e55271 # v1
         with:
@@ -626,8 +693,10 @@ jobs:
           kustomize: 5.0.0
           helmv3: 3.7.2
           kubeconform: 0.4.13
+          # A Docker action: it runs from the workspace root, not from the
+          # job's working directory.
           command: |
-            kustomize build $TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
+            kustomize build tutor-contrib-aspects/$TUTOR_ROOT/env | kubeconform -strict -ignore-missing-schemas -kubernetes-version 1.22.0
       - name: Setup Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - name: Log in to GitHub Container Registry
@@ -636,6 +705,8 @@ jobs:
             echo "::warning::ghcr.io login failed; pulling the image cache anonymously."
       - name: Tutor build openedx
         run: uv run tutor images build openedx aspects aspects-superset permissions
+      - name: Show where the packages come from
+        run: uv run .ci/show-package-sources.sh openedx
       - name: Stop the image builder
         run: |
           # The images are in the local Docker now; the BuildKit container and its cache would

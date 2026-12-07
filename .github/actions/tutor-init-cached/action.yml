@@ -23,28 +23,38 @@ runs:
     # - ASPECTS_XAPI_SOURCE: the ralph init adds an LMS user and a Ralph router
     #   configuration row that the vector jobs must not inherit
     # - uv.lock pins the Tutor (and therefore edx-platform) version
-    # - the openedx Dockerfile patches pin platform-plugin-aspects and
-    #   event-routing-backends, which ship Django migrations
+    # - the openedx Dockerfile patches pin event-routing-backends, which ships
+    #   Django migrations
     # - the Superset image controls the Superset metadata db schema
     # - .ci/config.yml holds the passwords and users the dump refers to
+    # - platform-plugin-aspects, mounted by use-package-folders: its
+    #   dependencies, and any Django migrations it adds (recorded by name, so a
+    #   changed one needs a fresh database). aspects-dbt and xapi-db-load only
+    #   touch ClickHouse.
     - name: Compute MySQL migration cache key
       id: key
       shell: bash
+      working-directory: tutor-contrib-aspects
       run: |
         set -euo pipefail
         XAPI_SOURCE=$(uv run tutor config printvalue ASPECTS_XAPI_SOURCE)
-        echo "key=aspects-mysql-${XAPI_SOURCE}-${{ hashFiles('uv.lock', 'src/tutoraspects/patches/openedx-dockerfile-post-python-requirements', 'src/tutoraspects/patches/openedx-dev-dockerfile-post-python-requirements', 'src/tutoraspects/templates/aspects/build/aspects-superset/Dockerfile', 'src/tutoraspects/templates/aspects/build/aspects-superset/requirements.txt', '.ci/config.yml') }}" >> "$GITHUB_OUTPUT"
+        # The committed .ci/config.yml: the job's `tutor config save` writes the
+        # branch and commit under test into the file, which would make every
+        # commit miss the cache.
+        CONFIG_HASH=$(git show HEAD:tutor-contrib-aspects/.ci/config.yml | sha256sum | cut -c1-16)
+        echo "key=aspects-mysql-${XAPI_SOURCE}-${CONFIG_HASH}-${{ hashFiles('tutor-contrib-aspects/uv.lock', 'tutor-contrib-aspects/src/tutoraspects/patches/openedx-dockerfile-post-python-requirements', 'tutor-contrib-aspects/src/tutoraspects/patches/openedx-dev-dockerfile-post-python-requirements', 'tutor-contrib-aspects/src/tutoraspects/templates/aspects/build/aspects-superset/Dockerfile', 'tutor-contrib-aspects/src/tutoraspects/templates/aspects/build/aspects-superset/requirements.txt', 'platform-plugin-aspects/pyproject.toml', 'platform-plugin-aspects/src/**/migrations/**') }}" >> "$GITHUB_OUTPUT"
 
     - name: Restore MySQL migration cache
       id: mysql_cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .ci/mysql-dump/
+        path: tutor-contrib-aspects/.ci/mysql-dump/
         key: ${{ steps.key.outputs.key }}
 
     - name: Tutor start + init (cache miss, runs migrations)
       if: steps.mysql_cache.outputs.cache-hit != 'true'
       shell: bash
+      working-directory: tutor-contrib-aspects
       run: |
         set -euo pipefail
         uv run tutor ${{ inputs.mode }} start -d
@@ -53,6 +63,7 @@ runs:
     - name: Dump MySQL for the migration cache (cache miss only)
       if: steps.mysql_cache.outputs.cache-hit != 'true'
       shell: bash
+      working-directory: tutor-contrib-aspects
       run: |
         set -euo pipefail
         mkdir -p .ci/mysql-dump
@@ -82,12 +93,13 @@ runs:
       if: steps.mysql_cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
-        path: .ci/mysql-dump/
+        path: tutor-contrib-aspects/.ci/mysql-dump/
         key: ${{ steps.key.outputs.key }}
 
     - name: Restore database + Tutor start + init (cache hit, skips migrations)
       if: steps.mysql_cache.outputs.cache-hit == 'true'
       shell: bash
+      working-directory: tutor-contrib-aspects
       run: |
         set -euo pipefail
         MYSQL_ROOT_PASSWORD=$(uv run tutor config printvalue MYSQL_ROOT_PASSWORD)
