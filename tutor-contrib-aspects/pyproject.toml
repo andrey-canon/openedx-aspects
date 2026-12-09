@@ -89,14 +89,14 @@ where = ["src"]
 
 [tool.semantic_release]
 build_command = "pip install build && SETUPTOOLS_SCM_PRETEND_VERSION=$NEW_VERSION python -m build"
+# Monorepo: this package has its own tag prefix and only counts the commits
+# that touch its folder (semantic-release runs from the folder).
+tag_format = "tutor-contrib-aspects-v{version}"
+commit_parser = "conventional-monorepo"
 
+# Proof of concept: releases come from main-poc, the fork's stand-in for main.
 [tool.semantic_release.branches.main]
-match = "main"
-
-# Release branches (e.g. release/ulmo) can be released by running release.yml
-# manually to patch an older release line. The version comes from that branch's tags.
-[tool.semantic_release.branches.maintenance]
-match = "^release/[a-z]+$"
+match = "^main-poc$"
 
 [tool.setuptools_scm]
 version_scheme = "only-version"

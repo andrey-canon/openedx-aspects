@@ -5,6 +5,8 @@ on:
     paths:
       - "aspects-dbt/**"
       - ".github/workflows/aspects-dbt-format.yml"
+  # So the release workflow can run every check before it releases anything.
+  workflow_call:
 
 jobs:
   format:
