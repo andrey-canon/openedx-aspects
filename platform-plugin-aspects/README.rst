@@ -17,7 +17,7 @@ Version Compatibility
 Sinks
 *****
 
-Sinks are components that listen for events and store them in ClickHouse. The
+Sinks are components that listen for Open edX events and store them in ClickHouse. The
 events are emitted by the Open edX platform via `Open edX events`_ or Django signals.
 
 Available Sinks
