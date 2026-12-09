@@ -1,6 +1,6 @@
 # Enabled by the use-package-folders action, next to the platform-plugin-aspects mount.
 # In the openedx-dev image Tutor re-installs the mounts before this patch, so the
-# aspects plugin's own patch would put the pinned PyPI version back over the folder.
+# aspects plugin's own patch would put the pinned version back over the folder.
 # Tutor renders the patches of every plugin in load order, and this one loads after
 # aspects: installing the folder here again leaves the folder in the image.
 name: ci_package_folders

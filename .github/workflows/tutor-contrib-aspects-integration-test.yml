@@ -3,7 +3,9 @@ name: "tutor-contrib-aspects: Tutor Integration Test"
 # Runs on every pull request: every package of the monorepo is tested end to
 # end. The jobs install platform-plugin-aspects, aspects-dbt and xapi-db-load
 # from their folders at the commit under test (see the use-package-folders
-# action), not the versions pinned by tutor-contrib-aspects.
+# action), not the versions pinned by tutor-contrib-aspects. On a pin pull
+# request (a pins/ branch, opened by the release workflow) they install the
+# release tags that tutor-contrib-aspects pins.
 on:
   pull_request:
 
