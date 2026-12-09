@@ -607,8 +607,8 @@ One Time Setup
   mkvirtualenv -p python3.12 xapi-db-load
 
 
-Every time you develop something in this repo
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Every time you develop something in this package
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block::
 
