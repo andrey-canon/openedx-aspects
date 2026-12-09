@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Print where the built images got platform-plugin-aspects, aspects-dbt and
 # xapi-db-load from, so the integration logs show which code is under test,
-# and fail when one of them doesn't come from its monorepo folder.
+# and fail when one of them doesn't come from its monorepo folder. On a pin
+# pull request (ASPECTS_PIN_PULL_REQUEST=true, set by the use-package-folders
+# action) they must come from the release tags that tutor-contrib-aspects pins.
 # Run after `tutor images build`, with the openedx image the job built.
 #
 # Usage: .ci/show-package-sources.sh openedx|openedx-dev
@@ -18,7 +20,8 @@ dbt_branch=$(tutor config printvalue DBT_BRANCH)
 # The checked-out commit: the integration jobs check out the PR head.
 commit_under_test=$(git rev-parse HEAD)
 # The direct_url.json of a package says the folder or URL it was installed from.
-direct_url='import sys, importlib.metadata as m; print(m.distribution(sys.argv[1]).read_text("direct_url.json"))'
+# Printed compact: pip writes it with spaces after the colons, uv without.
+direct_url='import sys, json, importlib.metadata as m; print(json.dumps(json.loads(m.distribution(sys.argv[1]).read_text("direct_url.json")), separators=(",", ":")))'
 
 platform_plugin_source=$(docker run --rm --entrypoint python "${openedx_image}" -c "${direct_url}" platform-plugin-aspects)
 xapi_source=$(docker run --rm --entrypoint python "${aspects_image}" -c "${direct_url}" xapi-db-load)
@@ -39,6 +42,24 @@ require_source() {
     fi
   done
 }
+
+if [ "${ASPECTS_PIN_PULL_REQUEST:-}" = true ]; then
+  # The tags the openedx patch and ASPECTS_XAPI_DB_LOAD_REQUIREMENT pin.
+  platform_plugin_tag=$(grep -oP '@\K[^#"]+(?=#subdirectory=platform-plugin-aspects)' \
+    src/tutoraspects/patches/openedx-dockerfile-post-python-requirements || true)
+  xapi_tag=$(tutor config printvalue ASPECTS_XAPI_DB_LOAD_REQUIREMENT | grep -oP '@\K[^#]+(?=#subdirectory=xapi-db-load)' || true)
+  if [ -z "${platform_plugin_tag}" ] || [ -z "${xapi_tag}" ]; then
+    echo "::error::platform-plugin-aspects or xapi-db-load is not pinned to a git ref with its subdirectory."
+    exit 1
+  fi
+  require_source "platform-plugin-aspects in ${openedx_image}" "${platform_plugin_source}" \
+    "\"requested_revision\":\"${platform_plugin_tag}\"" "\"subdirectory\":\"platform-plugin-aspects\""
+  require_source "xapi-db-load in ${aspects_image}" "${xapi_source}" \
+    "\"requested_revision\":\"${xapi_tag}\"" "\"subdirectory\":\"xapi-db-load\""
+  require_source "aspects-dbt in ${aspects_image} (repository tag subdirectory)" "${dbt_source}" \
+    "${dbt_repository} ${dbt_branch} aspects-dbt"
+  exit 0
+fi
 
 require_source "platform-plugin-aspects in ${openedx_image}" "${platform_plugin_source}" \
   "/mnt/platform-plugin-aspects"

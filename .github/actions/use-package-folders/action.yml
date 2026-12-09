@@ -7,6 +7,9 @@ description: >
   Run it after `uv sync` and `tutor config save`, and before `tutor images
   build`, in a job whose TUTOR_ROOT is relative to tutor-contrib-aspects and
   whose TUTOR_PLUGINS_ROOT is tutor-contrib-aspects/.ci/plugins.
+  On a pin pull request (a pins/ branch of this repository, opened by the
+  release workflow) it only sets ASPECTS_PIN_PULL_REQUEST=true for the next
+  steps: the integration test installs the release tags just pinned.
 
 runs:
   using: composite
@@ -21,8 +24,16 @@ runs:
         # The integration jobs check out this same commit, and
         # .ci/show-package-sources.sh compares against the checkout.
         COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
       run: |
         set -euo pipefail
+        # Only the release workflow pushes pins/ branches to this repository: a
+        # fork's pins/ branch is tested from its folders like any other.
+        if [[ "$BRANCH" == pins/* && "$HEAD_REPOSITORY" == "$GITHUB_REPOSITORY" ]]; then
+          echo "Pin pull request: using the release tags pinned by tutor-contrib-aspects."
+          echo "ASPECTS_PIN_PULL_REQUEST=true" >> "$GITHUB_ENV"
+          exit 0
+        fi
         # aspects-dbt is cloned by branch (git clone -b takes no hash);
         # .ci/show-package-sources.sh checks after the build that the branch
         # was still at the commit under test.
