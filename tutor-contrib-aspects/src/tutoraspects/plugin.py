@@ -213,14 +213,13 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # pip requirement for xapi-db-load, the test data generator installed in
         # the aspects image. Any pip requirement works, e.g. a git URL with a ref
         # and "#subdirectory=" to install it from a folder of another repository.
-        # It points at the xapi-db-load folder of the openedx-aspects monorepo.
-        # For this POC it is the fork and branch the monorepo lives in; it
-        # should be openedx/openedx-aspects at the xapi-db-load release tag
-        # once per-package tags exist, which this POC doesn't implement.
+        # It points at the xapi-db-load folder of the openedx-aspects monorepo,
+        # at its release tag. The release workflow updates the tag through a pin
+        # pull request. For this POC it is the fork the monorepo lives in.
         (
             "ASPECTS_XAPI_DB_LOAD_REQUIREMENT",
             "git+https://github.com/andrey-canon/openedx-aspects"
-            "@and/monorepo-ci-per-folder#subdirectory=xapi-db-load",
+            "@xapi-db-load-v5.0.1#subdirectory=xapi-db-load",
         ),
         ("ASPECTS_VECTOR_DATABASE", "openedx"),
         ("ASPECTS_VECTOR_RAW_TRACKING_LOGS_TABLE", "_tracking"),
@@ -447,8 +446,9 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # with the same POC note as ASPECTS_XAPI_DB_LOAD_REQUIREMENT.
         ("DBT_REPOSITORY", "https://github.com/andrey-canon/openedx-aspects"),
         # A branch or a tag: it is passed to "git clone -b", which doesn't take
-        # a commit hash.
-        ("DBT_BRANCH", "and/monorepo-ci-per-folder"),
+        # a commit hash. The default is the aspects-dbt release tag, which the
+        # release workflow updates through a pin pull request.
+        ("DBT_BRANCH", "aspects-dbt-v9.1.0"),
         # Path of the dbt project inside DBT_REPOSITORY. Empty means the
         # repository root, e.g. for an operator's own dbt repository.
         ("DBT_SUBDIRECTORY", "aspects-dbt"),

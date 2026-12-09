@@ -134,6 +134,13 @@ match = "^main-poc$"
 version_scheme = "only-version"
 local_scheme = "no-local-version"
 fallback_version = "0.0.0.dev0"
+# Monorepo: the git repository is the parent folder, and only this package's
+# tags (platform-plugin-aspects-v<version>) give its version.
+search_parent_directories = true
+tag_regex = "^platform-plugin-aspects-v(?P<version>\\d+\\.\\d+\\.\\d+)$"
+
+[tool.setuptools_scm.scm.git]
+describe_command = "git describe --dirty --tags --long --abbrev=40 --match platform-plugin-aspects-v*"
 
 [tool.uv]
 constraint-dependencies = [
