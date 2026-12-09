@@ -2,6 +2,8 @@
 
 Learner analytics for Open edX!
 
+This repository also holds the coupled core of Aspects, one package per folder: aspects-dbt, platform-plugin-aspects, tutor-contrib-aspects and xapi-db-load.
+
 ## Development Setup
 
 This project uses [uv](https://docs.astral.sh/uv/) for dependency management. To get started:
