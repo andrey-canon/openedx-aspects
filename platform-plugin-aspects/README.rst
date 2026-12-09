@@ -4,7 +4,7 @@ Platform Plugin Aspects
 Purpose
 *******
 
-This repository holds various Aspects plugins for the Open edX platform, including the
+This package holds various Aspects plugins for the Open edX platform, including the
 event sinks that move data from the LMS to ClickHouse and the embedding of Superset
 dashboards back into the platform.
 
