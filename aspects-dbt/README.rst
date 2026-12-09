@@ -4,7 +4,7 @@ Aspects dbt
 Purpose
 *******
 
-This repository hosts the dbt project for Open edX `Aspects`_. It contains sql files
+This package hosts the dbt project for Open edX `Aspects`_. It contains sql files
 and configuration that control the `ClickHouse`_ reporting schema, data
 transformations, tests, and documentation that drive Aspects reports. This project
 is still in its infancy and will be growing with documentation and examples as we
