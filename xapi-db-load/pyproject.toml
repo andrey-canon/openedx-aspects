@@ -136,3 +136,16 @@ exclude = ["^docs/", "^build/", "^dist/"]
 [[tool.mypy.overrides]]
 module = "xapi_db_load.*"
 ignore_errors = true
+
+[tool.semantic_release]
+# Monorepo: this package has its own tag prefix and only counts the commits
+# that touch its folder (semantic-release runs from the folder).
+tag_format = "xapi-db-load-v{version}"
+commit_parser = "conventional-monorepo"
+# Its version lives in pyproject.toml, so a release also commits it.
+version_toml = ["pyproject.toml:project.version"]
+commit_message = "chore(release): xapi-db-load {version}"
+
+# Proof of concept: releases come from main-poc, the fork's stand-in for main.
+[tool.semantic_release.branches.main]
+match = "^main-poc$"

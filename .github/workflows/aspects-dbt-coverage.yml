@@ -17,6 +17,8 @@ on:
       - "tutor-contrib-aspects/**"
       - "xapi-db-load/**"
       - ".github/workflows/aspects-dbt-coverage.yml"
+  # So the release workflow can run every check before it releases anything.
+  workflow_call:
 
 env:
   DBT_PROFILES_DIR: ./.github/
