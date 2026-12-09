@@ -6,7 +6,7 @@ Purpose
 
 This package holds the Aspects plugins for the Open edX platform, including the
 event sinks that move data from the LMS to ClickHouse and the embedding of Superset
-dashboards back into the platform.
+dashboards back into the LMS and Studio.
 
 Version Compatibility
 *********************
