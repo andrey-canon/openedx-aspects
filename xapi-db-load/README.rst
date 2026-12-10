@@ -3,7 +3,7 @@ Scripts for generating Aspects xAPI events
 
 Purpose
 =======
-This package generates various test data used for integration and
+This package generates the test data used for integration and
 performance testing of Open edX Aspects. Currently it populates the following
 datasets:
 
