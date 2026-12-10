@@ -45,9 +45,9 @@ require_source() {
 
 if [ "${ASPECTS_PIN_PULL_REQUEST:-}" = true ]; then
   # The tags the openedx patch and ASPECTS_XAPI_DB_LOAD_REQUIREMENT pin.
-  platform_plugin_tag=$(grep -oP '@\K[^#"]+(?=#subdirectory=platform-plugin-aspects)' \
+  platform_plugin_tag=$(grep -oP '@\K[^#"@ ]+(?=#subdirectory=platform-plugin-aspects)' \
     src/tutoraspects/patches/openedx-dockerfile-post-python-requirements || true)
-  xapi_tag=$(tutor config printvalue ASPECTS_XAPI_DB_LOAD_REQUIREMENT | grep -oP '@\K[^#]+(?=#subdirectory=xapi-db-load)' || true)
+  xapi_tag=$(tutor config printvalue ASPECTS_XAPI_DB_LOAD_REQUIREMENT | grep -oP '@\K[^#@ ]+(?=#subdirectory=xapi-db-load)' || true)
   if [ -z "${platform_plugin_tag}" ] || [ -z "${xapi_tag}" ]; then
     echo "::error::platform-plugin-aspects or xapi-db-load is not pinned to a git ref with its subdirectory."
     exit 1
