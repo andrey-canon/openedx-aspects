@@ -219,7 +219,7 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         (
             "ASPECTS_XAPI_DB_LOAD_REQUIREMENT",
             "git+https://github.com/andrey-canon/openedx-aspects"
-            "@xapi-db-load-v5.0.1#subdirectory=xapi-db-load",
+            "@xapi-db-load-v5.0.2#subdirectory=xapi-db-load",
         ),
         ("ASPECTS_VECTOR_DATABASE", "openedx"),
         ("ASPECTS_VECTOR_RAW_TRACKING_LOGS_TABLE", "_tracking"),
