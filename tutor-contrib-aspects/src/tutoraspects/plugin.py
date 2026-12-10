@@ -219,7 +219,7 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         (
             "ASPECTS_XAPI_DB_LOAD_REQUIREMENT",
             "git+https://github.com/andrey-canon/openedx-aspects"
-            "@xapi-db-load-v6.0.0#subdirectory=xapi-db-load",
+            "@xapi-db-load-v7.0.0#subdirectory=xapi-db-load",
         ),
         ("ASPECTS_VECTOR_DATABASE", "openedx"),
         ("ASPECTS_VECTOR_RAW_TRACKING_LOGS_TABLE", "_tracking"),
@@ -448,7 +448,7 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # A branch or a tag: it is passed to "git clone -b", which doesn't take
         # a commit hash. The default is the aspects-dbt release tag, which the
         # release workflow updates through a pin pull request.
-        ("DBT_BRANCH", "aspects-dbt-v10.0.0"),
+        ("DBT_BRANCH", "aspects-dbt-v11.0.0"),
         # Path of the dbt project inside DBT_REPOSITORY. Empty means the
         # repository root, e.g. for an operator's own dbt repository.
         ("DBT_SUBDIRECTORY", "aspects-dbt"),
