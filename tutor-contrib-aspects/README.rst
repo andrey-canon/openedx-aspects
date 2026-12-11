@@ -19,7 +19,7 @@ Key Features
 - Streamlined deployment of analytics and reporting tools.
 - Integration with Open edX for real-time and historical data analytics.
 - Extensible architecture supporting customization.
-- Open edX Teak or higher: `In-context metrics in Studio`.
+- Open edX Teak or higher: in-context metrics in Studio.
 
 
 Compatibility
