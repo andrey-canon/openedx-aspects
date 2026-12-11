@@ -5,7 +5,7 @@ Purpose
 *******
 
 This package hosts the dbt project for Open edX `Aspects`_. It contains SQL files
-and configuration that control the `ClickHouse`_ reporting schema, data
+and the configuration that controls the `ClickHouse`_ reporting schema, data
 transformations, tests, and documentation that drive the Aspects reports. This project
 is still in its infancy and will be growing with documentation and examples as we
 approach the Aspects v1 launch.
