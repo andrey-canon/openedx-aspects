@@ -1,7 +1,7 @@
 # Proof of concept: nothing is on PyPI, so this is the release tag in the fork.
 # The release workflow updates it through a pin pull request.
 RUN --mount=type=cache,target=/openedx/.cache/pip,sharing=shared \
-    pip install "platform-plugin-aspects @ git+https://github.com/andrey-canon/openedx-aspects@platform-plugin-aspects-v4.0.0#subdirectory=platform-plugin-aspects"
+    pip install "platform-plugin-aspects @ git+https://github.com/andrey-canon/openedx-aspects@platform-plugin-aspects-v4.1.0#subdirectory=platform-plugin-aspects"
 
 RUN --mount=type=cache,target=/openedx/.cache/pip,sharing=shared \
     pip install "edx-event-routing-backends>=10.0.0"
