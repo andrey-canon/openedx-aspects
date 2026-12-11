@@ -5,13 +5,14 @@
 # folder count. A package with no releasable commits is not released.
 #
 # Proof of concept: releases come from main-poc, the fork's stand-in for main,
-# and nothing is uploaded to PyPI (see publish_to_pypi).
+# and from the maintenance branches of old majors, release/<package>/v<major>
+# (backports); nothing is uploaded to PyPI (see publish_to_pypi).
 
 name: Release
 
 on:
   push:
-    branches: [main-poc]
+    branches: [main-poc, "release/**"]
 
 permissions:
   contents: read
@@ -181,22 +182,22 @@ jobs:
       commit: ${{ steps.released-commit.outputs.sha }}
       platform-plugin-aspects-released: ${{ steps.platform-plugin-aspects.outputs.released || 'false' }}
       platform-plugin-aspects-version: ${{ steps.platform-plugin-aspects.outputs.version }}
-      platform-plugin-aspects-previous-version: ${{ steps.platform-plugin-aspects.outputs.previous_version }}
       platform-plugin-aspects-tag: ${{ steps.platform-plugin-aspects.outputs.tag }}
       aspects-dbt-released: ${{ steps.aspects-dbt.outputs.released || 'false' }}
-      aspects-dbt-previous-version: ${{ steps.aspects-dbt.outputs.previous_version }}
       aspects-dbt-tag: ${{ steps.aspects-dbt.outputs.tag }}
       xapi-db-load-released: ${{ steps.xapi-db-load.outputs.released || 'false' }}
-      xapi-db-load-previous-version: ${{ steps.xapi-db-load.outputs.previous_version }}
       xapi-db-load-tag: ${{ steps.xapi-db-load.outputs.tag }}
       tutor-contrib-aspects-released: ${{ steps.tutor-contrib-aspects.outputs.released || 'false' }}
       tutor-contrib-aspects-version: ${{ steps.tutor-contrib-aspects.outputs.version }}
 
   # The new tags of aspects-dbt, platform-plugin-aspects and xapi-db-load reach
-  # tutor-contrib-aspects through one pull request, with one commit that pins
-  # them all at the highest change level of theirs. The integration test runs on
-  # it with those tags, and merging it releases tutor-contrib-aspects.
-  # It is opened with a fine-grained personal access token of the fork owner
+  # tutor-contrib-aspects through pin pull requests: one for each major of
+  # tutor-contrib-aspects that uses the released lines (main-poc and its
+  # maintenance branches), with one commit that pins them all at the highest
+  # change level of theirs. The integration test runs on it with those tags,
+  # and merging it releases tutor-contrib-aspects from that branch. See
+  # tutor-contrib-aspects/.ci/open-pin-pull-requests.sh.
+  # They are opened with a fine-grained personal access token of the fork owner
   # (secret PIN_PULL_REQUEST_TOKEN, contents and pull requests on this
   # repository): a pull request opened with GITHUB_TOKEN runs no workflow.
   pin_pull_request:
@@ -226,51 +227,32 @@ jobs:
         with:
           ref: ${{ needs.release.outputs.commit }}
           token: ${{ secrets.PIN_PULL_REQUEST_TOKEN }}
-
-      - name: Pin the new tags
-        working-directory: tutor-contrib-aspects
-        env:
-          DBT_RELEASED: ${{ needs.release.outputs.aspects-dbt-released }}
-          DBT_PREVIOUS: ${{ needs.release.outputs.aspects-dbt-previous-version }}
-          DBT_TAG: ${{ needs.release.outputs.aspects-dbt-tag }}
-          PLATFORM_PLUGIN_RELEASED: ${{ needs.release.outputs.platform-plugin-aspects-released }}
-          PLATFORM_PLUGIN_PREVIOUS: ${{ needs.release.outputs.platform-plugin-aspects-previous-version }}
-          PLATFORM_PLUGIN_TAG: ${{ needs.release.outputs.platform-plugin-aspects-tag }}
-          XAPI_RELEASED: ${{ needs.release.outputs.xapi-db-load-released }}
-          XAPI_PREVIOUS: ${{ needs.release.outputs.xapi-db-load-previous-version }}
-          XAPI_TAG: ${{ needs.release.outputs.xapi-db-load-tag }}
-        run: |
-          set -euo pipefail
-          pins=()
-          if [ "$DBT_RELEASED" = true ]; then pins+=(aspects-dbt "$DBT_PREVIOUS" "$DBT_TAG"); fi
-          if [ "$PLATFORM_PLUGIN_RELEASED" = true ]; then pins+=(platform-plugin-aspects "$PLATFORM_PLUGIN_PREVIOUS" "$PLATFORM_PLUGIN_TAG"); fi
-          if [ "$XAPI_RELEASED" = true ]; then pins+=(xapi-db-load "$XAPI_PREVIOUS" "$XAPI_TAG"); fi
-          .ci/pin-release-tags.sh "${pins[@]}" > "$RUNNER_TEMP/pin-message.txt"
-          cat "$RUNNER_TEMP/pin-message.txt"
+          # Every branch: the pull requests go to the maintenance branches of
+          # tutor-contrib-aspects too.
+          fetch-depth: 0
 
       # A pins/ branch of this repository tells the integration test to install
       # the pinned tags instead of the package folders (see the
       # use-package-folders action).
-      - name: Open the pin pull request
+      - name: Open the pin pull requests
+        working-directory: tutor-contrib-aspects
         env:
-          BASE: ${{ github.ref_name }}
-          BRANCH: pins/${{ needs.release.outputs.commit }}
+          RELEASE_BRANCH: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ needs.release.outputs.commit }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DBT_RELEASED: ${{ needs.release.outputs.aspects-dbt-released }}
+          DBT_TAG: ${{ needs.release.outputs.aspects-dbt-tag }}
+          PLATFORM_PLUGIN_RELEASED: ${{ needs.release.outputs.platform-plugin-aspects-released }}
+          PLATFORM_PLUGIN_TAG: ${{ needs.release.outputs.platform-plugin-aspects-tag }}
+          XAPI_RELEASED: ${{ needs.release.outputs.xapi-db-load-released }}
+          XAPI_TAG: ${{ needs.release.outputs.xapi-db-load-tag }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git switch -c "$BRANCH"
-          git commit -a -F "$RUNNER_TEMP/pin-message.txt"
-          # A re-run makes the same commit again: it replaces the branch, and
-          # the pull request is only opened if it is not open yet.
-          git push --force origin "$BRANCH"
-          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
-            echo "The pin pull request of $BRANCH is already open."
-            exit 0
-          fi
-          gh pr create --base "$BASE" --head "$BRANCH" \
-            --title "$(head -n 1 "$RUNNER_TEMP/pin-message.txt")" \
-            --body "Pins the release tags of $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID in tutor-contrib-aspects. Merging it releases tutor-contrib-aspects."
+          released=()
+          if [ "$DBT_RELEASED" = true ]; then released+=(aspects-dbt "$DBT_TAG"); fi
+          if [ "$PLATFORM_PLUGIN_RELEASED" = true ]; then released+=(platform-plugin-aspects "$PLATFORM_PLUGIN_TAG"); fi
+          if [ "$XAPI_RELEASED" = true ]; then released+=(xapi-db-load "$XAPI_TAG"); fi
+          .ci/open-pin-pull-requests.sh "${released[@]}"
 
   # Proof of concept: the publish step stops just before the upload. It checks
   # the distributions as PyPI would and logs what it would publish. Upstream,
