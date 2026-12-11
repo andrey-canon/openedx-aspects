@@ -448,7 +448,7 @@ hooks.Filters.CONFIG_DEFAULTS.add_items(
         # A branch or a tag: it is passed to "git clone -b", which doesn't take
         # a commit hash. The default is the aspects-dbt release tag, which the
         # release workflow updates through a pin pull request.
-        ("DBT_BRANCH", "aspects-dbt-v9.1.1"),
+        ("DBT_BRANCH", "aspects-dbt-v9.1.2"),
         # Path of the dbt project inside DBT_REPOSITORY. Empty means the
         # repository root, e.g. for an operator's own dbt repository.
         ("DBT_SUBDIRECTORY", "aspects-dbt"),
