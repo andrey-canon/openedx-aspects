@@ -98,6 +98,12 @@ commit_parser = "conventional-monorepo"
 [tool.semantic_release.branches.main]
 match = "^main-poc$"
 
+# Backports: the maintenance branch of one of its old majors,
+# release/tutor-contrib-aspects/v<major>, releases only that line. The pin pull
+# requests of the backports of the other packages go to it.
+[tool.semantic_release.branches.maintenance]
+match = "^release/tutor-contrib-aspects/v\\d+$"
+
 [tool.setuptools_scm]
 version_scheme = "only-version"
 local_scheme = "no-local-version"

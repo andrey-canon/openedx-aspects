@@ -130,6 +130,11 @@ commit_parser = "conventional-monorepo"
 [tool.semantic_release.branches.main]
 match = "^main-poc$"
 
+# Backports: the maintenance branch of one of its old majors,
+# release/platform-plugin-aspects/v<major>, releases only that line.
+[tool.semantic_release.branches.maintenance]
+match = "^release/platform-plugin-aspects/v\\d+$"
+
 [tool.setuptools_scm]
 version_scheme = "only-version"
 local_scheme = "no-local-version"
