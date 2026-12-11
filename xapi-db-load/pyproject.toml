@@ -149,3 +149,8 @@ commit_message = "chore(release): xapi-db-load {version}"
 # Proof of concept: releases come from main-poc, the fork's stand-in for main.
 [tool.semantic_release.branches.main]
 match = "^main-poc$"
+
+# Backports: the maintenance branch of one of its old majors,
+# release/xapi-db-load/v<major>, releases only that line.
+[tool.semantic_release.branches.maintenance]
+match = "^release/xapi-db-load/v\\d+$"
