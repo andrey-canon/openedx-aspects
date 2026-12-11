@@ -2,7 +2,7 @@ name: "tutor-contrib-aspects: Run all tests & checks"
 
 on:
   pull_request:
-    branches: [main, main-poc]
+    branches: [main, main-poc, "release/**"]
     paths:
       - "tutor-contrib-aspects/**"
       - ".github/workflows/tutor-contrib-aspects-test.yml"
