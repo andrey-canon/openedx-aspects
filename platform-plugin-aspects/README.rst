@@ -24,7 +24,7 @@ Available Sinks
 ===============
 
 Below are the existing sink names and their corresponding object names (as needed for the
-``dump_data_to_clickhouse`` command below.
+``dump_data_to_clickhouse`` command below).
 
 - ``CourseOverviewSink`` - Listens for the ``COURSE_PUBLISHED`` event and stores the
   course structure, including ordering data through ``XBlockSink`` in ClickHouse. Object name:
